@@ -1,0 +1,38 @@
+{
+  "projectId": "9059860485795982093",
+  "title": "upgrade-loop",
+  "screens": [
+    {
+      "screenId": "f35ca26cc1e241fc9b4f252c85e4d46d",
+      "title": "Design System & UI Kit Specimen — transpa.rent Refined",
+      "deviceType": "DESKTOP",
+      "localFiles": {
+        "screenshot": ".stitch/designs/ui-kit-specimen.png",
+        "html": ".stitch/designs/ui-kit-specimen.html"
+      }
+    }
+  ],
+  "designSystem": {
+    "assetId": "4671168636993414257",
+    "displayName": "Transparent",
+    "colorMode": "LIGHT",
+    "colorVariant": "MONOCHROME",
+    "primaryColor": "#000000",
+    "secondaryColor": "#242424",
+    "tertiaryColor": "#777777",
+    "backgroundColor": "#ffffff",
+    "surfaceContainerColor": "#f9f9f9",
+    "headlineFont": "MONTSERRAT",
+    "bodyFont": "INTER",
+    "brandFonts": {
+      "display": "Grtsk Tera",
+      "body": "Grtsk Exa"
+    },
+    "signatureComponents": [
+      "10-dot perimeter interactive button (.grid-interactive.btn.grid-spin-25)",
+      "4-corner micro-dot media/accordion controls (.grid-interactive.grid-spin)",
+      "0px monolithic solid black CTA (.cta-button)",
+      "Flat #f9f9f9 product plinth cards on #ffffff canvas with 15px white gutters"
+    ]
+  }
+}

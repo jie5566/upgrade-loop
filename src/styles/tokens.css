@@ -1,0 +1,73 @@
+/**
+ * Transparent Design System — CSS Design Tokens
+ * Extracted from https://transpa.rent/ for project: upgrade-loop (Stitch: 9059860485795982093)
+ * Source of truth: .stitch/DESIGN.md
+ */
+
+:root {
+  /* === Color Palette (Strictly Achromatic Monochrome) === */
+  --color-canvas: #ffffff;                  /* Gallery Pure White — page background, scrolled header */
+  --color-plinth: #f9f9f9;                  /* Acoustic Studio Plaster — cards, banners, footer */
+  --color-plinth-subtle: #fbfbfb;           /* Subtle surface lift */
+  --color-plinth-hover: #f5f5f5;            /* Icon-link / subtle surface hover */
+  --color-cta-fg: #eeeeee;                  /* Brushed Aluminum Mist — text on solid black CTA */
+  --color-surface-dim: #dadada;             /* Matte Anodized Silver */
+  --color-hairline-muted: #cccccc;          /* Glass Edge Hairline — subtle dividers, inactive dots */
+  --color-ink-muted: #777777;               /* Graphite Muted — secondary metadata, placeholders */
+  --color-ink-input: #242424;               /* Anodized Charcoal — entered form text */
+  --color-cta-hover: #111111;               /* Deep Matte Carbon — solid CTA hover fill */
+  --color-ink: #000000;                     /* Pure Architectural Black — primary ink, CTA, 1px rules */
+
+  /* Hardware Swatch & Status (Use Sparingly) */
+  --color-swatch-red: #ff0000;              /* Signal Vermilion — red hardware finish swatch ONLY */
+  --color-status-positive: #7cad19;         /* Moss Olive — restrained availability/circularity cue */
+  --color-status-error: #ba1a1a;            /* Restrained inline validation error */
+
+  /* === Typography === */
+  /* Load Grtsk Tera / Grtsk Exa if licensed; falls back to wide/narrow geometric grotesques */
+  --font-display: "Grtsk Tera", "Syne", "Montserrat", sans-serif;
+  --font-body: "Grtsk Exa", "Archivo Narrow", "Inter", sans-serif;
+
+  /* Font Sizes */
+  --text-h1: 40px;
+  --text-h2: 34px;
+  --text-h3: 21px;
+  --text-price: 17px;
+  --text-cta: 16px;
+  --text-nav: 18px;
+  --text-body: 15px;
+  --text-caption: 13px;
+
+  /* Line Heights */
+  --leading-tight: 1;                       /* H1, H2, H3, Price, Card Metadata */
+  --leading-nav: 1.3;                       /* Navigation links */
+  --leading-cta: 1.6;                       /* Button & accordion labels */
+  --leading-body: 1.7;                      /* Body paragraphs (15px / 25.5px) */
+
+  /* Letter Spacing */
+  --tracking-normal: 0;
+
+  /* === Shape & Elevation (Zero-Radius Brutalist Flatness) === */
+  --radius-none: 0px;
+  --shadow-none: none;
+  --border-hairline: 1px solid #000000;
+  --border-hairline-focus: 2px solid #000000;
+  --border-hairline-muted: 1px solid #cccccc;
+
+  /* === Spacing Scale (15px Modular Rhythm) === */
+  --space-xs: 5px;
+  --space-sm: 7.5px;
+  --space-md: 15px;
+  --space-lg: 22.5px;
+  --space-xl: 30px;
+  --space-2xl: 56px;
+  --gutter: 15px;
+  --margin-mobile: 15px;
+  --margin-desktop: 35px;
+
+  /* === Motion === */
+  --transition-fast: 0.1s ease-in;
+  --transition-dot-expand: 0.1s linear;
+  --transition-dot-glide: 0.2s ease-out;
+  --transition-header: 0.2s ease;
+}

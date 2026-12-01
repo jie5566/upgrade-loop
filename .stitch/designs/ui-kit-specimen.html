@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Transparent — Design System Specimen</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; border-radius: 0 !important; } * { border-radius: 0 !important; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#e4e2e1", "surface-container-lowest": "#ffffff", "on-secondary-fixed-variant": "#474746", "tertiary-fixed": "#e3e2e2", "on-background": "#1a1c1c", "on-error": "#ffffff", "surface-container-low": "#f9f9f9", "surface-bright": "#ffffff", "on-tertiary-container": "#848484", "primary-container": "#111111", "error-container": "#ffdad6", "background": "#ffffff", "surface-container": "#f4f4f4", "primary-fixed": "#e2e2e2", "surface-tint": "#5e5e5e", "on-surface": "#1a1c1c", "tertiary-container": "#1b1c1c", "surface-dim": "#eaeaea", "on-error-container": "#ba1a1a", "surface-container-high": "#ebebeb", "inverse-surface": "#111111", "on-primary-fixed": "#1b1b1b", "secondary-container": "#e4e2e1", "error": "#ba1a1a", "on-tertiary": "#ffffff", "surface-container-highest": "#e2e2e2", "on-surface-variant": "#5f5e5e", "primary": "#000000", "on-tertiary-fixed": "#1b1c1c", "tertiary": "#000000", "outline": "#000000", "on-tertiary-fixed-variant": "#464747", "primary-fixed-dim": "#c6c6c6", "surface-variant": "#eaeaea", "on-primary-container": "#848484", "on-primary": "#eeeeee", "on-secondary": "#ffffff", "on-secondary-fixed": "#1b1c1c", "secondary": "#6e6e6e", "secondary-fixed-dim": "#c8c6c5", "outline-variant": "#eaeaea", "tertiary-fixed-dim": "#c7c6c6", "surface": "#ffffff", "inverse-primary": "#c6c6c6", "inverse-on-surface": "#f0f1f1", "on-secondary-container": "#656464", "on-primary-fixed-variant": "#474747" }, "borderRadius": { "DEFAULT": "0px", "none": "0px", "sm": "0px", "md": "0px", "lg": "0px", "xl": "0px", "full": "0px" }, "spacing": { "space-sm": "8px", "margin": "30px", "space-xs": "4px", "space-xl": "32px", "gutter": "15px", "space-lg": "24px", "space-md": "16px" }, "fontFamily": { "body-lg": [ "Inter", "sans-serif" ], "label-sm": [ "Montserrat", "sans-serif" ], "body-md": [ "Inter", "sans-serif" ], "headline-md": [ "Montserrat", "sans-serif" ], "headline-lg": [ "Montserrat", "sans-serif" ], "headline-sm": [ "Montserrat", "sans-serif" ], "label-md": [ "Montserrat", "sans-serif" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "26px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "22px", "fontWeight": "400" } ], "headline-md": [ "32px", { "lineHeight": "40px", "fontWeight": "500" } ], "headline-lg": [ "40px", { "lineHeight": "48px", "fontWeight": "400" } ], "headline-sm": [ "22px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary"><header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#eaeaea]"><div class="h-24 w-full px-margin flex flex-col justify-between py-space-sm"><div class="relative flex items-center justify-between w-full"><div class="w-1/3 flex items-center"><span class="font-label-sm text-[11px] text-secondary tracking-[0.25em] uppercase font-normal">Stockholm, SE</span></div><div class="w-1/3 text-center"><a class="inline-block font-headline-sm text-[19px] font-normal tracking-[0.35em] text-primary uppercase select-none" data-path="shop" href="#">TRANSPARENT</a></div><div class="w-1/3 flex items-center justify-end gap-space-md"><div class="flex items-center gap-space-xs text-secondary hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-[15px]">public</span><span class="font-label-sm text-[11px] tracking-[0.18em]">Ship to: Sweden</span></div><div class="flex items-center gap-space-xs px-2.5 py-1 border border-primary text-primary cursor-pointer hover:bg-black hover:text-white transition-colors"><span class="font-label-sm text-[11px] uppercase tracking-wider">Bag</span><span class="font-label-sm text-[11px] font-medium">0</span></div></div></div><div class="flex items-center justify-center w-full"><nav class="flex items-center gap-space-xl" data-active-classes="text-primary font-normal border-b border-primary"><a aria-current="page" class="font-label-md text-[13px] tracking-wide text-primary border-b border-primary pb-space-xs transition-colors font-normal" data-path="shop" href="#">Shop</a><a class="font-label-md text-[13px] tracking-wide text-secondary hover:text-primary pb-space-xs transition-colors font-normal" data-path="journal" href="#">Journal</a><a class="font-label-md text-[13px] tracking-wide text-secondary hover:text-primary pb-space-xs transition-colors font-normal" data-path="sound-room" href="#">Sound Room</a><a class="font-label-md text-[13px] tracking-wide text-secondary hover:text-primary pb-space-xs transition-colors font-normal" data-path="modular-system" href="#">Modular System</a><a class="font-label-md text-[13px] tracking-wide text-secondary hover:text-primary pb-space-xs transition-colors font-normal" data-path="support" href="#">Support</a></nav></div></div></header><main class="w-full pt-24 min-h-screen bg-white"><div class="flex flex-col w-full">
+<!-- Top Specimen Masthead & Engineering Meta Bar -->
+<section class="w-full bg-white px-margin py-space-xl border-b border-[#eaeaea]" id="specimen-header">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-lg">
+<!-- Architectural Metadata Ribbon -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-block w-2 h-2 bg-primary"></span>
+<span class="font-label-sm text-[11px] tracking-[0.22em] uppercase text-secondary font-medium">
+            SPECIMEN v2.4 // BRAND TOKENS // LIGHT MODE // 0-SATURATION MONOCHROME
+          </span>
+</div>
+<div class="flex items-center gap-space-md text-secondary">
+<span class="font-label-sm text-[11px] uppercase tracking-widest text-secondary">ARCHITECTURAL UI KIT</span>
+<span class="text-[#eaeaea]">•</span>
+<span class="font-label-sm text-[11px] uppercase tracking-widest text-secondary">STOCKHOLM HW LAB</span>
+</div>
+</div>
+<!-- Main Title Block & Subtitle -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-end pt-space-md">
+<div class="lg:col-span-8 space-y-space-xs">
+<span class="font-label-sm text-[11px] uppercase tracking-[0.25em] text-secondary block font-normal">Upgrade-Loop Component Catalog</span>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-[0.04em] font-light">
+            Design system specimen
+          </h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl pt-space-xs font-light">
+            Timeless architecture, modular clarity, and upgradeable hardware components engineered with uncompromising geometric honesty.
+          </p>
+</div>
+<!-- Section Quick Jump Index -->
+<div class="lg:col-span-4 flex flex-col justify-end lg:items-end">
+<div class="border border-[#eaeaea] bg-white p-space-sm flex items-center flex-wrap gap-x-space-sm gap-y-space-xs">
+<a class="font-label-sm text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#typography">Typography</a>
+<span class="text-[#eaeaea]">|</span>
+<a class="font-label-sm text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#buttons">Buttons</a>
+<span class="text-[#eaeaea]">|</span>
+<a class="font-label-sm text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#forms">Forms</a>
+<span class="text-[#eaeaea]">|</span>
+<a class="font-label-sm text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#plinths">Cards</a>
+<span class="text-[#eaeaea]">|</span>
+<a class="font-label-sm text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#specs">Specs</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 1: Typography & Modular Rhythm Showcase -->
+<section class="w-full px-margin py-space-xl bg-white" id="typography">
+<div class="max-w-7xl mx-auto space-y-space-lg">
+<div class="flex items-center justify-between pb-space-sm border-b border-[#eaeaea]">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-widest uppercase">01 / TYPOGRAPHIC MATRIX</span>
+<span class="text-secondary text-label-sm font-label-sm">— Proportional Rhythm &amp; Typescale</span>
+</div>
+<span class="font-label-sm text-label-sm tracking-widest text-secondary uppercase font-normal">MONTSERRAT &amp; INTER</span>
+</div>
+<!-- Typography Table / Split List -->
+<div class="bg-white border border-[#eaeaea] divide-y divide-[#eaeaea]">
+<!-- Display H1 (Sentence Case, light/regular weight) -->
+<div class="p-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-md items-baseline hover:bg-[#fafafa] transition-colors">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium block">Display H1</span>
+<p class="font-label-sm text-[11px] text-secondary tracking-wider font-mono">Montserrat 40px/48px • Light/Regular (300/400) • Sentence case</p>
+</div>
+<div class="lg:col-span-8">
+<span class="font-headline-lg text-[40px] leading-[48px] text-primary font-light tracking-tight block">
+              All products
+            </span>
+</div>
+</div>
+<!-- Section Headline H2 -->
+<div class="p-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-md items-baseline hover:bg-[#fafafa] transition-colors">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium block">Section Headline H2</span>
+<p class="font-label-sm text-[11px] text-secondary tracking-wider font-mono">Montserrat 32px/40px • Medium (500) • Tracking Tight</p>
+</div>
+<div class="lg:col-span-8">
+<span class="font-headline-md text-headline-md text-primary tracking-tight font-medium block">
+              The Transparent Sound
+            </span>
+</div>
+</div>
+<!-- Feature & Product Title H3 -->
+<div class="p-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-md items-baseline hover:bg-[#fafafa] transition-colors">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium block">Feature Title H3</span>
+<p class="font-label-sm text-[11px] text-secondary tracking-wider font-mono">Montserrat 22px/28px • Medium (500) • Sentence case</p>
+</div>
+<div class="lg:col-span-8">
+<span class="font-headline-sm text-headline-sm text-primary block font-medium">
+              Transparent Speaker White
+            </span>
+</div>
+</div>
+<!-- Product Numeric Price -->
+<div class="p-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-md items-baseline hover:bg-[#fafafa] transition-colors">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium block">Price Tabular Numerals</span>
+<p class="font-label-sm text-[11px] text-secondary tracking-wider font-mono">Montserrat 20px • Bold (700) • Tabular Spacing</p>
+</div>
+<div class="lg:col-span-8">
+<span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight block">
+              12 000 kr
+            </span>
+</div>
+</div>
+<!-- Primary CTA & Accordion Label -->
+<div class="p-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-md items-baseline hover:bg-[#fafafa] transition-colors">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium block">Micro Labels &amp; Action Text</span>
+<p class="font-label-sm text-[11px] text-secondary tracking-wider font-mono">Montserrat 12px/16px • Regular/Medium • Sentence case</p>
+</div>
+<div class="lg:col-span-8 flex flex-wrap gap-space-lg items-center">
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-wider">Add to cart</span>
+<span class="text-[#eaeaea]">/</span>
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-wider">Connectivity spec</span>
+<span class="text-[#eaeaea]">/</span>
+<span class="font-label-sm text-label-sm text-secondary font-normal tracking-wider">System active</span>
+</div>
+</div>
+<!-- Navigation Link -->
+<div class="p-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-md items-baseline hover:bg-[#fafafa] transition-colors">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium block">Navigation Node</span>
+<p class="font-label-sm text-[11px] text-secondary tracking-wider font-mono">Montserrat 14px/20px • Regular (400) • Sentence case</p>
+</div>
+<div class="lg:col-span-8">
+<a class="font-label-md text-label-md text-primary border-b border-primary pb-space-xs inline-block hover:text-secondary hover:border-secondary transition-colors font-normal" href="#">
+              Modular System
+            </a>
+</div>
+</div>
+<!-- Body Paragraph -->
+<div class="p-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-md items-baseline hover:bg-[#fafafa] transition-colors">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium block">Reading Body Paragraph</span>
+<p class="font-label-sm text-[11px] text-secondary tracking-wider font-mono">Inter 16px/26px • Regular (400) • High Legibility</p>
+</div>
+<div class="lg:col-span-8">
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl leading-relaxed font-normal">
+              Designed for circularity and permanence. Every component from the tempered glass panels to the aluminum unibody can be upgraded, repaired, or recycled over generations of sonic clarity.
+            </p>
+</div>
+</div>
+<!-- Card Metadata & Legal Caption -->
+<div class="p-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-md items-baseline hover:bg-[#fafafa] transition-colors">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-medium block">Card Metadata &amp; Spec Footnote</span>
+<p class="font-label-sm text-[11px] text-secondary tracking-wider font-mono">Montserrat 12px • Medium • Uppercase Tracking 0.2em</p>
+</div>
+<div class="lg:col-span-8">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-[0.2em] font-normal">
+              Transparent Turntable Black — 14 000 kr // SERIAL: SE-8804-A
+            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Buttons & Interactive States Matrix -->
+<section class="w-full px-margin py-space-xl bg-white border-t border-[#eaeaea]" id="buttons">
+<div class="max-w-7xl mx-auto space-y-space-lg">
+<div class="flex items-center justify-between pb-space-sm border-b border-[#eaeaea]">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-widest uppercase">02 / INTERACTION MATRIX</span>
+<span class="text-secondary text-label-sm font-label-sm">— Signature Dot-Matrix &amp; State Behaviors</span>
+</div>
+<span class="font-label-sm text-label-sm tracking-widest text-secondary uppercase font-normal">ACTION TOKENS</span>
+</div>
+<!-- Signature Dot-Matrix Interactive Button Showcase -->
+<div class="bg-white border border-[#eaeaea] p-space-lg space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#eaeaea] pb-space-sm gap-2">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-primary block">Signature Dot-Matrix Interactive Button</span>
+<p class="font-body-md text-secondary text-[13px]">160px × 40px • bg-transparent • zero solid border • framed exclusively by 10 crisp 2px × 2px solid #000000 circular dots</p>
+</div>
+<span class="font-mono text-[11px] text-secondary uppercase">Signature transpa.rent Component</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg pt-space-sm">
+<!-- 1. Default State -->
+<div class="flex flex-col items-center justify-center p-space-lg border border-[#f0f0f0] bg-white space-y-space-md">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-widest">Default State</span>
+<!-- Dot Matrix Button: Default -->
+<div class="relative w-[160px] h-[40px] bg-transparent flex items-center justify-center cursor-pointer select-none">
+<!-- Top 5 dots: left 0%, 25%, 50%, 75%, 100% -->
+<span class="absolute top-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<!-- Centered sentence case label -->
+<span class="font-label-sm text-label-sm text-primary font-normal tracking-wide">Explore</span>
+<!-- Bottom 5 dots: left 0%, 25%, 50%, 75%, 100% -->
+<span class="absolute bottom-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+</div>
+<span class="font-mono text-[10px] text-secondary">5 top dots + 5 bottom dots</span>
+</div>
+<!-- 2. Hover (.grid-spin-25) State: shifted clockwise around perimeter -->
+<div class="flex flex-col items-center justify-center p-space-lg border border-[#f0f0f0] bg-white space-y-space-md">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-widest">Hover State (.grid-spin-25)</span>
+<!-- Dot Matrix Button: Hover (Clockwise shifted perimeter) -->
+<div class="relative w-[160px] h-[40px] bg-transparent flex items-center justify-center cursor-pointer select-none">
+<!-- Top 4 dots shifted: 25%, 50%, 75%, 100% -->
+<span class="absolute top-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<!-- Right vertical edge 1 dot -->
+<span class="absolute top-1/2 right-0 -translate-y-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<!-- Centered sentence case label with slight hover micro-accent -->
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-wide">Explore</span>
+<!-- Bottom 4 dots shifted: 0%, 25%, 50%, 75% -->
+<span class="absolute bottom-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<!-- Left vertical edge 1 dot -->
+<span class="absolute top-1/2 left-0 -translate-y-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+</div>
+<span class="font-mono text-[10px] text-secondary">0.2s ease-out clockwise dot glide</span>
+</div>
+<!-- 3. Disabled State -->
+<div class="flex flex-col items-center justify-center p-space-lg border border-[#f0f0f0] bg-white space-y-space-md">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-widest">Disabled State</span>
+<!-- Dot Matrix Button: Disabled (opacity-35) -->
+<div class="relative w-[160px] h-[40px] bg-transparent flex items-center justify-center cursor-not-allowed select-none opacity-35">
+<span class="absolute top-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="font-label-sm text-label-sm text-primary font-normal tracking-wide">Explore</span>
+<span class="absolute bottom-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+</div>
+<span class="font-mono text-[10px] text-secondary">Perimeter &amp; label at opacity-35</span>
+</div>
+</div>
+</div>
+<!-- State Grid: Solid Buttons + Scrim & Controls -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Primary Solid Variant States (strictly 0px, sentence case, solid #000000 bg, #eeeeee text) -->
+<div class="lg:col-span-7 bg-white border border-[#eaeaea] p-space-lg space-y-space-md">
+<div class="flex items-center justify-between border-b border-[#eaeaea] pb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-primary">Solid Black Button States (0px Radius)</span>
+<span class="font-label-sm text-[11px] text-secondary font-mono">bg-black / text-[#eeeeee]</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md pt-space-xs">
+<!-- Default -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-wider block">Default</span>
+<button class="w-full bg-black text-[#eeeeee] font-label-sm text-label-sm py-space-sm px-space-md hover:bg-[#111111] hover:text-white transition-colors" type="button">
+                Add to Cart
+              </button>
+</div>
+<!-- Hover Simulated -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-wider block">Hover/Active</span>
+<button class="w-full bg-[#111111] text-white font-label-sm text-label-sm py-space-sm px-space-md transition-all" type="button">
+                Add to Cart
+              </button>
+</div>
+<!-- Focus Outline -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-wider block">Focus State</span>
+<button class="w-full bg-black text-[#eeeeee] font-label-sm text-label-sm py-space-sm px-space-md outline outline-2 outline-offset-2 outline-black" type="button">
+                Add to Cart
+              </button>
+</div>
+<!-- Disabled -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-wider block">Disabled</span>
+<button class="w-full bg-black/35 text-white/50 font-label-sm text-label-sm py-space-sm px-space-md cursor-not-allowed" disabled="" type="button">
+                Sold out
+              </button>
+</div>
+</div>
+<!-- Secondary Quick Actions -->
+<div class="pt-space-md border-t border-[#eaeaea] flex flex-wrap gap-space-md items-center justify-between">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary">Compact Actions (Sentence case):</span>
+<div class="flex items-center gap-space-sm">
+<button class="bg-black text-[#eeeeee] hover:bg-[#111111] hover:text-white font-label-sm text-label-sm px-space-md py-space-xs transition-colors" type="button">
+                Explore
+              </button>
+<button class="border border-black bg-white text-black font-label-sm text-label-sm px-space-md py-space-xs hover:bg-black hover:text-white transition-colors" type="button">
+                Configure
+              </button>
+<button class="bg-black text-[#eeeeee] hover:bg-[#111111] hover:text-white font-label-sm text-label-sm px-space-md py-space-xs transition-colors flex items-center gap-space-xs" type="button">
+<span>Send</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Inverted Contrast Panel (Matte Studio) -->
+<div class="lg:col-span-5 bg-[#111111] p-space-lg flex flex-col justify-between text-white border border-[#111111]">
+<div class="space-y-space-xs border-b border-white/10 pb-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] uppercase tracking-widest text-white/60 font-semibold">High Contrast Scrim</span>
+<span class="font-label-sm text-[11px] text-white/40 uppercase">Studio Matte</span>
+</div>
+<p class="font-body-md text-body-md text-white/70 font-light">
+              White high-visibility CTA for installation photography, ambient product films, and dark room showcases.
+            </p>
+</div>
+<div class="py-space-lg flex flex-col sm:flex-row items-center gap-space-md">
+<button class="w-full sm:w-auto bg-white text-black font-label-sm text-label-sm font-medium py-space-sm px-space-lg hover:bg-[#f0f0f0] transition-colors text-center" type="button">
+              Explore Modular System
+            </button>
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-white/40">4000K Studio</span>
+</div>
+<div class="flex items-center justify-between pt-space-sm border-t border-white/10 text-white/40 font-label-sm text-[11px] uppercase">
+<span>Matte Aluminum Plate</span>
+<span>Ref: 000-HEX</span>
+</div>
+</div>
+</div>
+<!-- Acoustic Media Controls (32px x 32px minimalist icon buttons with zero solid border, 4 corner micro-dots) -->
+<div class="border border-[#eaeaea] p-space-lg bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="space-y-space-xs max-w-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold block">Acoustic Media Controls</span>
+<p class="font-body-md text-body-md text-secondary">Discrete 32px × 32px icon buttons framed exclusively by 4 crisp 2px × 2px #000000 corner micro-dots. Zero solid borders.</p>
+</div>
+<div class="flex items-center gap-space-lg">
+<!-- Pause Icon Trigger -->
+<div class="relative w-[32px] h-[32px] bg-transparent flex items-center justify-center cursor-pointer select-none group" title="Pause Acoustic Stream">
+<!-- 4 Corner Micro Dots (2px x 2px #000000) -->
+<span class="absolute top-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<svg class="w-3.5 h-3.5 text-black group-hover:scale-110 transition-transform" fill="currentColor" viewbox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+</div>
+<!-- Mute Icon Trigger -->
+<div class="relative w-[32px] h-[32px] bg-transparent flex items-center justify-center cursor-pointer select-none group" title="Mute Signal">
+<!-- 4 Corner Micro Dots (2px x 2px #000000) -->
+<span class="absolute top-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<svg class="w-3.5 h-3.5 text-black group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linecap="square"></path><line stroke-linecap="square" x1="23" x2="17" y1="9" y2="15"></line><line stroke-linecap="square" x1="17" x2="23" y1="9" y2="15"></line></svg>
+</div>
+<span class="font-mono text-[11px] text-secondary uppercase tracking-widest pl-2">32×32 PX MICRO-FRAMED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Inputs, Selectors & Inline Metadata -->
+<section class="w-full px-margin py-space-xl bg-white border-t border-[#eaeaea]" id="forms">
+<div class="max-w-7xl mx-auto space-y-space-lg">
+<div class="flex items-center justify-between pb-space-sm border-b border-[#eaeaea]">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-widest uppercase">03 / FORMS &amp; MICRO-SPECIMENS</span>
+<span class="text-secondary text-label-sm font-label-sm">— Tactile Inputs &amp; Breadcrumbs</span>
+</div>
+<span class="font-label-sm text-label-sm tracking-widest text-secondary uppercase font-normal">METRIC CONTROLS</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Left Column: Input Variations -->
+<div class="bg-white border border-[#eaeaea] p-space-lg space-y-space-lg">
+<div class="border-b border-[#eaeaea] pb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-primary">Textfield &amp; Validation States</span>
+</div>
+<!-- Specimen A: 1px solid #000000 bottom-only line with sharp 0px Send button (sentence case) -->
+<div class="space-y-space-xs">
+<label class="font-label-sm text-[11px] uppercase tracking-wider text-secondary block" for="newsletter-specimen">
+              Default flush input // Newsletter dispatch
+            </label>
+<div class="flex items-center border-b border-black pb-0">
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none py-space-xs pr-space-md border-0" id="newsletter-specimen" placeholder="E-mail address" type="email"/>
+<button class="bg-black text-[#eeeeee] hover:bg-[#111111] hover:text-white font-label-sm text-label-sm px-space-lg py-space-xs transition-colors shrink-0" type="button">
+                Send
+              </button>
+</div>
+<p class="font-label-sm text-[11px] text-secondary pt-1 font-mono">State: Rest / Border bottom 1px solid #000000</p>
+</div>
+<!-- Specimen B: Focused Input with 2px solid bottom anchor line -->
+<div class="space-y-space-xs pt-space-xs">
+<label class="font-label-sm text-[11px] uppercase tracking-wider text-primary font-semibold block">
+              Active / Focused State
+            </label>
+<div class="flex items-center border-b-2 border-black pb-0">
+<input class="w-full bg-transparent font-body-md text-body-md text-primary focus:outline-none py-space-xs pr-space-md border-0" type="text" value="artisan@stockholm-acoustics.se"/>
+<span class="material-symbols-outlined text-[18px] text-primary">check</span>
+</div>
+<p class="font-label-sm text-[11px] text-primary pt-1 font-mono">Active highlight: 2px solid anchor line</p>
+</div>
+<!-- Specimen C: Validation Error State -->
+<div class="space-y-space-xs pt-space-xs">
+<label class="font-label-sm text-[11px] uppercase tracking-wider text-error font-semibold block">
+              Validation Error State
+            </label>
+<div class="flex items-center border-b border-error pb-0">
+<input class="w-full bg-transparent font-body-md text-body-md text-error focus:outline-none py-space-xs pr-space-md border-0" type="text" value="invalid-address#domain"/>
+<span class="material-symbols-outlined text-[18px] text-error">error</span>
+</div>
+<div class="flex items-center gap-space-xs pt-1">
+<span class="font-label-sm text-label-sm text-error font-normal">Please enter a valid e-mail address</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Micro Selectors, Filters & Badges -->
+<div class="bg-white border border-[#eaeaea] p-space-lg space-y-space-lg">
+<div class="border-b border-[#eaeaea] pb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-primary">Selectors, Variant Trails &amp; Trust Badges</span>
+</div>
+<!-- Hairline Dropdown Select (Sharp 0px rectangle, 1px solid #000000, sentence case 'All products') -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary block">Taxonomy Selector</span>
+<div class="relative w-full max-w-sm">
+<select class="w-full appearance-none bg-white border border-black font-label-md text-label-md text-primary py-space-sm px-space-md cursor-pointer focus:outline-none rounded-none">
+<option selected="">All products</option>
+<option>Speakers (Modular)</option>
+<option>Acoustic Turntables</option>
+<option>Upgrade Modules &amp; Cables</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-space-md text-primary">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Finish Variant Switcher (Plain text separated by pipes without box/pill, 1px solid #000000 underline under 'White') -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary block">Finish Variant Switcher (Inline Pipe)</span>
+<div class="flex items-center gap-space-sm py-1">
+<button class="font-label-sm text-label-sm text-secondary hover:text-primary transition-colors tracking-wide" type="button">
+                Black
+              </button>
+<span class="text-[#cfcfcf]">|</span>
+<button class="font-label-sm text-label-sm text-primary font-medium border-b border-black pb-0.5 tracking-wide" type="button">
+                White
+              </button>
+<span class="text-[#cfcfcf]">|</span>
+<button class="font-label-sm text-label-sm text-secondary hover:text-primary transition-colors tracking-wide" type="button">
+                Red
+              </button>
+</div>
+</div>
+<!-- Inline Breadcrumb Trail -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary block">Spatial Breadcrumb Hierarchy</span>
+<nav class="flex items-center gap-space-xs text-label-sm font-label-sm tracking-wide">
+<a class="text-secondary hover:text-primary transition-colors" href="#">All products</a>
+<span class="text-[#cfcfcf]">/</span>
+<a class="text-secondary hover:text-primary transition-colors" href="#">Speakers</a>
+<span class="text-[#cfcfcf]">/</span>
+<span class="text-primary font-medium">Transparent Speaker White</span>
+</nav>
+</div>
+<!-- Trust Badges Row (Plain text with '|' dividers, no pill/box wrappers) -->
+<div class="space-y-space-xs pt-space-xs">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary block">Logistics Guarantee Spec</span>
+<div class="py-1 flex flex-wrap items-center gap-space-sm text-label-sm font-label-sm text-on-surface-variant tracking-wide">
+<span>Free shipping</span>
+<span class="text-[#cfcfcf]">|</span>
+<span>Ships in 2–5 days</span>
+<span class="text-[#cfcfcf]">|</span>
+<span class="text-primary font-medium">2-Year warranty included</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Product Plinth Cards & Technical Spec Accordions -->
+<section class="w-full px-margin py-space-xl bg-white border-t border-[#eaeaea]" id="plinths">
+<div class="max-w-7xl mx-auto space-y-space-lg">
+<div class="flex items-center justify-between pb-space-sm border-b border-[#eaeaea]">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-widest uppercase">04 / GALLERY PLINTHS</span>
+<span class="text-secondary text-label-sm font-label-sm">— Scandinavian Acoustic Architecture</span>
+</div>
+<span class="font-label-sm text-label-sm tracking-widest text-secondary uppercase font-normal">3-COLUMN SYSTEM</span>
+</div>
+<!-- 3-Column Product Plinth Grid: Acoustic Studio Plaster (#f9f9f9) borderless rectangles, 0px radius, 0px shadow, 15px white gutters -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-[15px]">
+<!-- Card 1: Large Transparent Speaker White -->
+<div class="group bg-[#f9f9f9] p-space-md border-0 shadow-none flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-widest font-mono">MOD-01</span>
+<div class="flex items-center gap-1 font-label-sm text-[11px] text-primary font-medium">
+<span>4.9</span>
+<span class="text-[10px] tracking-tighter">★★★★★</span>
+</div>
+</div>
+<!-- Product Plinth Area -->
+<div class="my-space-md bg-transparent p-space-lg flex flex-col items-center justify-center relative overflow-hidden h-64">
+<img class="object-contain max-h-48 w-auto mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="Scandinavian architectural Transparent Speaker in white aluminum frame with tempered glass panels on a minimalist museum pedestal with directional studio lighting, pure clean monochrome aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB7VBFCYtUyIq5-5vnNJq-g_Zbxc8LPmGS-4-j18AwOPXOWlc1QY7wfcOrPZO84GyGfoG1rgvQQ8EaPA0KX-0TTLSkhB5WwmPGf2QxP026MiKjHDrnnyezmqRVXP9qqdhnS65NR56qhlaaT0HISplyUUCw8OBfz355YUpeTqEjTT9OqBGShiLeqgO_c62KRa2ozv6STIZgPt7Y4J2YV3FpMDK9PUO1E9FXEeqCUOlEfioRLadpTUGqYF7k_yVWfA"/>
+<span class="absolute bottom-2 left-2 font-mono text-[10px] text-secondary tracking-widest uppercase">431 × 333 × 106 mm</span>
+</div>
+<!-- Card Bottom Info Bar with 10-dot Dot-Matrix Explore Button -->
+<div class="pt-space-sm space-y-space-xs">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-[18px] text-primary tracking-tight font-medium">Transparent Speaker</h3>
+<span class="font-headline-sm text-[18px] text-primary font-bold">12 000 kr</span>
+</div>
+<div class="flex items-center justify-between text-secondary pt-space-xs border-t border-[#eaeaea]">
+<span class="font-label-sm text-[11px] uppercase tracking-wider">White Finish</span>
+<!-- Signature Dot-Matrix Explore Button (approx 120px x 32px version with 10 dots) -->
+<div class="relative w-[110px] h-[32px] bg-transparent flex items-center justify-center cursor-pointer select-none group/btn">
+<span class="absolute top-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="font-label-sm text-[12px] text-primary font-medium tracking-wide">Explore</span>
+<span class="absolute bottom-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Small Transparent Speaker Black -->
+<div class="group bg-[#f9f9f9] p-space-md border-0 shadow-none flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-widest font-mono">MOD-02</span>
+<div class="flex items-center gap-1 font-label-sm text-[11px] text-primary font-medium">
+<span>4.8</span>
+<span class="text-[10px] tracking-tighter">★★★★★</span>
+</div>
+</div>
+<!-- Product Plinth Area -->
+<div class="my-space-md bg-transparent p-space-lg flex flex-col items-center justify-center relative overflow-hidden h-64">
+<img class="object-contain max-h-48 w-auto mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist Small Transparent Speaker in matte black unibody frame, clear tempered glass enclosure revealing acoustic drivers on an off-white architectural gallery plinth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC949hESARE-9fnr4vAnQBt0rH2-DYn7umUN9B3zCjOl31W57EWWgFGzOUZ5tjFoYQmAYqieOX12s3k060wAsOuJOoC8lg6h_IeejJyLjtrEhSYFqMBLj_ckcHSmxtn4W0WygCSwhRP9YDXJMd1L_N3-o-mLOx0bVekKMsdKZBflaCi-wFRPpzSXQxLZXzpvNfAvaElpMyJKQvIH4-hWwtCf4MhD95ReKxZtUhg4WdloWMEtgRZBN0OrRmYvBegpw"/>
+<span class="absolute bottom-2 left-2 font-mono text-[10px] text-secondary tracking-widest uppercase">268 × 203 × 95 mm</span>
+</div>
+<!-- Card Bottom Info Bar with 10-dot Dot-Matrix Explore Button -->
+<div class="pt-space-sm space-y-space-xs">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-[18px] text-primary tracking-tight font-medium">Small Transparent</h3>
+<span class="font-headline-sm text-[18px] text-primary font-bold">6 500 kr</span>
+</div>
+<div class="flex items-center justify-between text-secondary pt-space-xs border-t border-[#eaeaea]">
+<span class="font-label-sm text-[11px] uppercase tracking-wider">Matte Black</span>
+<!-- Signature Dot-Matrix Explore Button -->
+<div class="relative w-[110px] h-[32px] bg-transparent flex items-center justify-center cursor-pointer select-none group/btn">
+<span class="absolute top-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="font-label-sm text-[12px] text-primary font-medium tracking-wide">Explore</span>
+<span class="absolute bottom-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Transparent Turntable -->
+<div class="group bg-[#f9f9f9] p-space-md border-0 shadow-none flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-[11px] text-secondary uppercase tracking-widest font-mono">MOD-03</span>
+<div class="flex items-center gap-1 font-label-sm text-[11px] text-primary font-medium">
+<span>5.0</span>
+<span class="text-[10px] tracking-tighter">★★★★★</span>
+</div>
+</div>
+<!-- Product Plinth Area -->
+<div class="my-space-md bg-transparent p-space-lg flex flex-col items-center justify-center relative overflow-hidden h-64">
+<img class="object-contain max-h-48 w-auto mix-blend-multiply group-hover:scale-105 transition-transform duration-500" data-alt="Sculptural Transparent Turntable with glass platter, belt drive mechanism, precision aluminum tonearm resting on an architectural stone display base with soft daylight shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-TTyQPXK8Yx5SjP09g9S2OeGAhlipx-nqVuQgfsGDbPBb7oRw6dXynon5K3OIt-aRMRhYsk0kQQg1UewmLFzWNuDoJkB_b63QOANNLYKqKBZCNmw8qGoIoTl5QlIAnV2ExwXhvcfB7ZhXH9MAYC3_DLYm41OuJANea4QB3Q_9a6Iyh1_oUOrllvGQmFaq9a5xttLCE3DeK5qY8avCaBZX9zgW3j0I0US60DWcSQs9eHI4s1YeNzF7OFNBd0Bscg"/>
+<span class="absolute bottom-2 left-2 font-mono text-[10px] text-secondary tracking-widest uppercase">410 × 320 × 125 mm</span>
+</div>
+<!-- Card Bottom Info Bar with 10-dot Dot-Matrix Explore Button -->
+<div class="pt-space-sm space-y-space-xs">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-[18px] text-primary tracking-tight font-medium">Transparent Turntable</h3>
+<span class="font-headline-sm text-[18px] text-primary font-bold">14 000 kr</span>
+</div>
+<div class="flex items-center justify-between text-secondary pt-space-xs border-t border-[#eaeaea]">
+<span class="font-label-sm text-[11px] uppercase tracking-wider">Glass / Aluminum</span>
+<!-- Signature Dot-Matrix Explore Button -->
+<div class="relative w-[110px] h-[32px] bg-transparent flex items-center justify-center cursor-pointer select-none group/btn">
+<span class="absolute top-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="font-label-sm text-[12px] text-primary font-medium tracking-wide">Explore</span>
+<span class="absolute bottom-0 left-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[25%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[50%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 left-[75%] -translate-x-1/2 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-0 right-0 w-[2px] h-[2px] bg-black rounded-full"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Technical Specification Accordions -->
+<section class="w-full px-margin py-space-xl bg-white border-t border-[#eaeaea]" id="specs">
+<div class="max-w-7xl mx-auto space-y-space-lg">
+<div class="flex items-center justify-between pb-space-sm border-b border-[#eaeaea]">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-primary font-medium tracking-widest uppercase">05 / TECHNICAL ACCORDION MODULES</span>
+<span class="text-secondary text-label-sm font-label-sm">— Hardware Specs &amp; Engineering Register</span>
+</div>
+<span class="font-label-sm text-label-sm tracking-widest text-secondary uppercase font-normal">COLLAPSIBLE DISCLOSURES</span>
+</div>
+<!-- Accordion Stack (Crisp white bg, 4-corner micro-dots framing each card) -->
+<div class="space-y-space-md" id="accordion-root">
+<!-- Accordion 1: CONNECTIVITY (Expanded by default) -->
+<div class="relative bg-white border border-[#eaeaea] p-space-md">
+<!-- 4 Corner Micro Dots (2px x 2px) -->
+<span class="absolute top-1 left-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-1 right-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-1 left-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-1 right-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<!-- Header Bar -->
+<button class="w-full flex items-center justify-between py-space-xs text-left cursor-pointer group" onclick="document.getElementById('acc-panel-1').classList.toggle('hidden'); document.getElementById('acc-icon-1').textContent = document.getElementById('acc-panel-1').classList.contains('hidden') ? '+' : '−'" type="button">
+<div class="flex items-center gap-space-md">
+<span class="font-label-sm text-[11px] font-mono text-secondary uppercase">01/03</span>
+<span class="font-label-md text-label-md uppercase tracking-[0.25em] text-primary font-medium group-hover:text-secondary transition-colors">
+                CONNECTIVITY
+              </span>
+</div>
+<span class="font-mono text-headline-sm text-primary leading-none select-none font-light" id="acc-icon-1">−</span>
+</button>
+<!-- Expanded Body Panel -->
+<div class="pt-space-md border-t border-[#eaeaea] mt-space-sm" id="acc-panel-1">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex items-center justify-between p-space-sm bg-[#fafafa]">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary">Wireless Protocol</span>
+<span class="font-body-md text-body-md text-primary font-medium">Bluetooth 5.0 AptX High-Res</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-[#fafafa]">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary">Stereo Synch</span>
+<span class="font-body-md text-body-md text-primary font-medium">True Wireless Dual Pairing</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-[#fafafa]">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary">Analog I/O</span>
+<span class="font-body-md text-body-md text-primary font-medium">3.5mm Line-in &amp; Out (gold plated)</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-[#fafafa]">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary">Power Output</span>
+<span class="font-body-md text-body-md text-primary font-medium">USB 5V Type-C Accessory Bus</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-[#fafafa] md:col-span-2">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary">Multiroom Architecture</span>
+<span class="font-body-md text-body-md text-primary font-medium">Wi-Fi Multi-Room Module Bay (WiiM / AirPlay 2 Compatible)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Accordion 2: MODULAR UPGRADES (Collapsed by default) -->
+<div class="relative bg-white border border-[#eaeaea] p-space-md">
+<span class="absolute top-1 left-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-1 right-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-1 left-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-1 right-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<button class="w-full flex items-center justify-between py-space-xs text-left cursor-pointer group" onclick="document.getElementById('acc-panel-2').classList.toggle('hidden'); document.getElementById('acc-icon-2').textContent = document.getElementById('acc-panel-2').classList.contains('hidden') ? '+' : '−'" type="button">
+<div class="flex items-center gap-space-md">
+<span class="font-label-sm text-[11px] font-mono text-secondary uppercase">02/03</span>
+<span class="font-label-md text-label-md uppercase tracking-[0.25em] text-primary font-medium group-hover:text-secondary transition-colors">
+                MODULAR UPGRADES
+              </span>
+</div>
+<span class="font-mono text-headline-sm text-primary leading-none select-none font-light" id="acc-icon-2">+</span>
+</button>
+<div class="hidden pt-space-md border-t border-[#eaeaea] mt-space-sm" id="acc-panel-2">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex items-center justify-between p-space-sm bg-[#fafafa]">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary">Amplifier Interchange</span>
+<span class="font-body-md text-body-md text-primary font-medium">Class D 100W Quick-Release Bay</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-[#fafafa]">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary">Cartridge Compatibility</span>
+<span class="font-body-md text-body-md text-primary font-medium">Standard 1/2" Mount (Ortofon OM5e included)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Accordion 3: MATERIALS & CIRCULARITY (Collapsed by default) -->
+<div class="relative bg-white border border-[#eaeaea] p-space-md">
+<span class="absolute top-1 left-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute top-1 right-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-1 left-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<span class="absolute bottom-1 right-1 w-[2px] h-[2px] bg-black rounded-full"></span>
+<button class="w-full flex items-center justify-between py-space-xs text-left cursor-pointer group" onclick="document.getElementById('acc-panel-3').classList.toggle('hidden'); document.getElementById('acc-icon-3').textContent = document.getElementById('acc-panel-3').classList.contains('hidden') ? '+' : '−'" type="button">
+<div class="flex items-center gap-space-md">
+<span class="font-label-sm text-[11px] font-mono text-secondary uppercase">03/03</span>
+<span class="font-label-md text-label-md uppercase tracking-[0.25em] text-primary font-medium group-hover:text-secondary transition-colors">
+                MATERIALS &amp; CIRCULARITY
+              </span>
+</div>
+<span class="font-mono text-headline-sm text-primary leading-none select-none font-light" id="acc-icon-3">+</span>
+</button>
+<div class="hidden pt-space-md border-t border-[#eaeaea] mt-space-sm" id="acc-panel-3">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-sm bg-[#fafafa] space-y-space-xs">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary block">Chassis Unibody</span>
+<p class="font-body-md text-body-md text-primary font-medium">100% Recycled Aluminum Frame</p>
+</div>
+<div class="p-space-sm bg-[#fafafa] space-y-space-xs">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary block">Acoustic Panels</span>
+<p class="font-body-md text-body-md text-primary font-medium">Hardened Tempered Float Glass</p>
+</div>
+<div class="p-space-sm bg-[#fafafa] space-y-space-xs">
+<span class="font-label-sm text-[11px] uppercase tracking-wider text-secondary block">Isolation &amp; Mounts</span>
+<p class="font-body-md text-body-md text-primary font-medium">Non-resonant High Density Silicone</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Architectural Engineering Footer Metadata Plaque -->
+<section class="w-full px-margin py-space-lg bg-white border-t border-[#eaeaea]">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-label-sm text-[11px]">
+<div class="flex items-center gap-space-sm">
+<span class="w-1.5 h-1.5 bg-primary"></span>
+<span class="uppercase tracking-widest text-primary font-medium">TRANSPARENT SYSTEM TOKENS // APPROVED SPECIFICATION</span>
+</div>
+<div class="flex items-center gap-space-lg text-secondary tracking-widest uppercase">
+<span>GRID: 15px / 30px</span>
+<span>TYPOGRAPHY: MONTSERRAT + INTER</span>
+<span>PALETTE: #000000 / #FFFFFF / #F9F9F9</span>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-[#f9f9f9] border-t border-[#eaeaea] mt-margin"><div class="w-full max-w-7xl mx-auto px-margin py-margin"><div class="grid grid-cols-1 lg:grid-cols-12 gap-margin pb-margin"><div class="lg:col-span-4 flex flex-col justify-between pr-margin"><div class="space-y-space-md"><span class="font-headline-sm text-headline-sm tracking-[0.25em] uppercase text-primary font-medium block">TRANSPARENT</span><p class="font-body-md text-body-md text-secondary max-w-sm font-light">Timeless acoustic craft engineered to evolve. Modular audio objects built with architectural circularity.</p></div><div class="pt-space-lg"><label class="block font-label-sm text-[11px] uppercase tracking-wider text-secondary mb-space-sm" for="newsletter-email">Newsletter Dispatch</label><div class="flex items-center border border-black bg-white"><input class="w-full bg-white text-on-surface placeholder:text-secondary font-body-md text-body-md px-space-md py-space-sm outline-none border-0" id="newsletter-email" placeholder="Enter email address" type="email"/><button class="bg-black text-[#eeeeee] hover:bg-[#111111] hover:text-white font-label-sm text-label-sm px-space-lg py-space-sm transition-colors" type="button">Join</button></div></div></div><div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-margin"><div class="space-y-space-md"><h3 class="font-label-sm text-[11px] uppercase tracking-widest text-secondary font-medium">Policy &amp; Service</h3><ul class="space-y-space-sm"><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="support" href="#">Warranty &amp; Repairs</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="support" href="#">Shipping &amp; Delivery</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="support" href="#">Returns &amp; Exchanges</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="support" href="#">Terms &amp; Privacy</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="support" href="#">Circular Trade-in</a></li></ul></div><div class="space-y-space-md"><h3 class="font-label-sm text-[11px] uppercase tracking-widest text-secondary font-medium">Company &amp; Help</h3><ul class="space-y-space-sm"><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="journal" href="#">Our Philosophy</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="modular-system" href="#">Acoustic Engineering</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="journal" href="#">Sustainability Index</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="support" href="#">Customer Care</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="support" href="#">Press &amp; Media</a></li></ul></div><div class="space-y-space-md"><h3 class="font-label-sm text-[11px] uppercase tracking-widest text-secondary font-medium">Connect &amp; Rating</h3><ul class="space-y-space-sm"><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="sound-room" href="#">Sound Rooms</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="journal" href="#">Instagram Gallery</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="journal" href="#">Spotify Playlists</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="support" href="#">Trustpilot 4.8 / 5.0</a></li><li class="font-body-md text-body-md text-secondary hover:text-primary transition-colors"><a data-path="support" href="#">Architonic Gold</a></li></ul></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md border-t border-[#eaeaea]"><p class="font-label-sm text-[11px] text-secondary uppercase tracking-wider">© Transparent 2026</p><div class="flex items-center gap-space-lg"><span class="font-label-sm text-[11px] text-secondary uppercase tracking-widest">Designed in Stockholm</span><span class="font-label-sm text-[11px] text-secondary uppercase tracking-widest">Circular Hardware</span></div></div></div></footer></body></html>
