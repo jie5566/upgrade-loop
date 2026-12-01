@@ -70,7 +70,7 @@ export const SEED_PRODUCTS: Product[] = [
     basePriceSek: 40000,
     defaultConfig: "GEN2-WIFI",
     finishes: ["Aluminum"],
-    artwork: "speaker-large",
+    artwork: "brutalist-speaker",
     summary:
       "Architectural 70% recycled aluminum acoustic monument with full modular electronics bay.",
   },
@@ -82,7 +82,7 @@ export const SEED_PRODUCTS: Product[] = [
     basePriceSek: 15500,
     defaultConfig: "OM10",
     finishes: ["Black", "White"],
-    artwork: "turntable",
+    artwork: "turntable-black",
     summary:
       "Extended studio edition turntable configured with Ortofon OM10 stylus and damped isolation platter.",
   },

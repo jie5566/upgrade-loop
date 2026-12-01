@@ -10,10 +10,12 @@
 
 export type HardwareArtworkId =
   | "turntable"
+  | "turntable-black"
   | "stylus-20"
   | "stylus-30"
   | "speaker-large"
   | "speaker-small"
+  | "brutalist-speaker"
   | "wifi-module"
   | "bt-module"
   | "isolation-feet"
