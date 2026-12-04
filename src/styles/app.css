@@ -625,3 +625,60 @@ body {
   .dn-stage { padding: 16px 12px 12px; }
   .dn-quads, .dn-method { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ==========================================================================
+   Role shells: entry page, dealer portal, consumer header
+   ========================================================================== */
+.ul-switch { margin-left: var(--space-md); font-size: var(--text-caption); }
+.ul-wordmark--static { cursor: default; }
+.ul-header__inner--single {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 4px;
+}
+.en { max-width: 1100px; margin: 0 auto; }
+.en-title { margin: 0; }
+.en-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: var(--space-xl);
+}
+.en-door {
+  background: var(--surface-plinth);
+  padding: var(--margin);
+  display: flex;
+  flex-direction: column;
+}
+.en-door__title { font: 500 32px/40px var(--font-display); letter-spacing: -0.01em; margin: 0 0 12px; }
+.en-door__text { margin: 0 0 16px; color: var(--ink-charcoal); max-width: 46ch; }
+.en-door__list { list-style: none; margin: 0 0 24px; padding: 0; }
+.en-door__list li { padding: 8px 0; border-top: 1px solid var(--hairline); font-size: 13px; color: var(--text-muted); }
+.en-door__action { margin-top: auto; display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+.en-foot {
+  margin-top: var(--space-xl);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.dp-list { display: flex; flex-direction: column; gap: var(--gutter); }
+.dp-card {
+  background: var(--surface-plinth);
+  padding: var(--space-lg) var(--margin);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md) var(--margin);
+  align-items: center;
+}
+.dp-card__title { font: 500 22px/28px var(--font-display); margin: 0; }
+.dp-card__text { margin: 6px 0 0; color: var(--ink-charcoal); max-width: 64ch; }
+.dp-card__meta { margin: 10px 0 0; font: 400 11px/16px var(--font-mono); color: var(--text-muted); }
+.dp-note { margin-top: var(--space-xl); font-size: 13px; color: var(--text-muted); max-width: 64ch; }
+@media (max-width: 760px) {
+  .en-grid { grid-template-columns: minmax(0, 1fr); }
+  .dp-card { grid-template-columns: minmax(0, 1fr); }
+}

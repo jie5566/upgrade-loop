@@ -228,7 +228,7 @@ export const BrandCloudView: React.FC<BrandCloudViewProps> = ({
           <DotMatrixButton
             onClick={() => onLaunchDealerLocal(DEMO_DEALER_ID, selectedCampaign.id)}
           >
-            Open Dealer Local
+            Preview a store's view
           </DotMatrixButton>
         </div>
       </section>
@@ -754,7 +754,7 @@ export const BrandCloudView: React.FC<BrandCloudViewProps> = ({
                       onLaunchDealerLocal(DEMO_DEALER_ID, selectedCampaign.id)
                     }
                   >
-                    Open as Reference Audio
+                    Preview as Reference Audio
                   </SolidButton>
                   <DotMatrixButton
                     onClick={() =>

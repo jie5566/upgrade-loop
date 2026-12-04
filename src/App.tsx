@@ -1,44 +1,49 @@
 import React, { useEffect, useState } from "react";
-import { CloudProvider } from "./store/cloudStore";
+import { CloudProvider, useCloudStore } from "./store/cloudStore";
 import { DEMO_DEALER_ID } from "./data/seedData";
 import { BrandCloudView } from "./views/BrandCloudView";
 import { ConsumerLandingView } from "./views/ConsumerLandingView";
 import { DealerLocalView } from "./views/DealerLocalView";
+import { DealerPortalView } from "./views/DealerPortalView";
+import { EntryView } from "./views/EntryView";
 
-type AppView = "brand" | "dealer" | "consumer";
+/**
+ * Two separate entrances, plus a consumer page reached only by link:
+ * - entry:    demo sign-in (stands in for two real log-ins)
+ * - brand:    Transparent's workspace (Brand Cloud)
+ * - portal:   one store's home (its invitations, commission, results)
+ * - dealer:   one store's campaign tool (local matching)
+ * - consumer: upgrade page opened from a store's message
+ */
+type AppView = "entry" | "brand" | "portal" | "dealer" | "consumer";
+type Role = "none" | "brand" | "dealer" | "consumer";
 
-function readInitialRoute(): {
-  view: AppView;
-  dealerId: string;
-  campaignId: string;
-} {
+const roleOf = (v: AppView): Role =>
+  v === "brand" ? "brand" : v === "portal" || v === "dealer" ? "dealer" : v === "consumer" ? "consumer" : "none";
+
+const DEFAULT_CAMPAIGN = "cmp-om5e-stylus20";
+
+function readInitialRoute(): { view: AppView; dealerId: string; campaignId: string } {
   if (typeof window === "undefined") {
-    return {
-      view: "brand",
-      dealerId: DEMO_DEALER_ID,
-      campaignId: "cmp-om5e-stylus20",
-    };
+    return { view: "entry", dealerId: DEMO_DEALER_ID, campaignId: DEFAULT_CAMPAIGN };
   }
   const params = new URLSearchParams(window.location.search);
-  const rawView = params.get("view");
-  const view: AppView =
-    rawView === "dealer" || rawView === "consumer" || rawView === "brand"
-      ? rawView
-      : "brand";
+  const raw = params.get("view");
+  const views: AppView[] = ["entry", "brand", "portal", "dealer", "consumer"];
+  const view = views.includes(raw as AppView) ? (raw as AppView) : "entry";
   return {
     view,
     dealerId: params.get("dealer") || DEMO_DEALER_ID,
-    campaignId: params.get("campaign") || "cmp-om5e-stylus20",
+    campaignId: params.get("campaign") || DEFAULT_CAMPAIGN,
   };
 }
 
 const UpgradeLoopShell: React.FC = () => {
+  const { dealers } = useCloudStore();
   const initial = readInitialRoute();
   const [view, setView] = useState<AppView>(initial.view);
-  const [activeDealerId, setActiveDealerId] = useState<string>(initial.dealerId);
-  const [activeCampaignId, setActiveCampaignId] = useState<string>(
-    initial.campaignId
-  );
+  const [dealerId, setDealerId] = useState<string>(initial.dealerId);
+  const [campaignId, setCampaignId] = useState<string>(initial.campaignId);
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== "undefined" ? navigator.onLine : true
   );
@@ -54,86 +59,126 @@ const UpgradeLoopShell: React.FC = () => {
     };
   }, []);
 
-  const navigate = (
-    nextView: AppView,
-    dealerId = activeDealerId,
-    campaignId = activeCampaignId
-  ) => {
-    setView(nextView);
-    setActiveDealerId(dealerId);
-    setActiveCampaignId(campaignId);
+  const navigate = (next: AppView, nextDealer = dealerId, nextCampaign = campaignId) => {
+    setView(next);
+    setDealerId(nextDealer);
+    setCampaignId(nextCampaign);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
-      url.searchParams.set("view", nextView);
-      if (nextView === "brand") {
-        url.searchParams.delete("dealer");
-        url.searchParams.delete("campaign");
-      } else {
-        url.searchParams.set("dealer", dealerId);
-        url.searchParams.set("campaign", campaignId);
+      url.search = "";
+      if (next !== "entry") url.searchParams.set("view", next);
+      if (next === "portal" || next === "dealer" || next === "consumer") {
+        url.searchParams.set("dealer", nextDealer);
       }
-      window.history.replaceState({}, "", url.toString());
+      if (next === "dealer" || next === "consumer") {
+        url.searchParams.set("campaign", nextCampaign);
+      }
+      try {
+        window.history.replaceState({}, "", url.toString());
+      } catch {
+        // Some sandboxed previews block history updates; state still drives the view
+      }
       window.scrollTo(0, 0);
     }
   };
 
+  const role = roleOf(view);
+  const dealer = dealers.find((d) => d.id === dealerId) ?? dealers[0];
+
+  const statusIndicator = (
+    <span className="ul-status-indicator">
+      <span className={`ul-status-dot ${isOnline ? "ul-status-dot--online" : "ul-status-dot--offline"}`} />
+      {isOnline ? "Online" : "Offline (local ready)"}
+    </span>
+  );
+
+  const switchRole = (
+    <button type="button" className="ul-link-inline ul-switch" onClick={() => navigate("entry")}>
+      Switch role
+    </button>
+  );
+
   return (
-    <div className="t-page" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      {/* Transparent Two-Tier Architectural Header */}
-      <header className="ul-header">
-        <div className="ul-header__inner">
-          <div className="ul-header__meta">
-            <span>Upgrade Loop 2.0</span>
-            <span>|</span>
-            <span>Stockholm Hackathon Concept</span>
+    <div className={`t-page ul-role-${role}`} style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      {/* Header: different per entrance */}
+      {role === "brand" && (
+        <header className="ul-header">
+          <div className="ul-header__inner">
+            <div className="ul-header__meta">
+              <span>Brand Cloud</span>
+              <span>|</span>
+              <span>Signed in as Transparent team</span>
+            </div>
+            <button type="button" className="ul-wordmark" onClick={() => navigate("brand")}>
+              TRANSPARENT
+            </button>
+            <div className="ul-header__utilities">
+              {statusIndicator}
+              {switchRole}
+            </div>
           </div>
+        </header>
+      )}
 
-          <button
-            type="button"
-            className="ul-wordmark"
-            onClick={() => navigate("brand")}
-          >
-            TRANSPARENT
-          </button>
-
-          <div className="ul-header__utilities">
-            <span className="ul-status-indicator">
-              <span
-                className={`ul-status-dot ${
-                  isOnline ? "ul-status-dot--online" : "ul-status-dot--offline"
-                }`}
-              />
-              {isOnline ? "Online" : "Offline (Local Ready)"}
-            </span>
+      {role === "dealer" && (
+        <header className="ul-header">
+          <div className="ul-header__inner">
+            <div className="ul-header__meta">
+              <span>Dealer portal</span>
+              <span>|</span>
+              <span>Upgrades from Transparent</span>
+            </div>
+            <button type="button" className="ul-wordmark" onClick={() => navigate("portal")}>
+              {dealer.name.toUpperCase()}
+            </button>
+            <div className="ul-header__utilities">
+              {statusIndicator}
+              {switchRole}
+            </div>
           </div>
-        </div>
+          <nav className="ul-nav-row" aria-label="Dealer portal">
+            <button
+              type="button"
+              className={`ul-nav-link ${view === "portal" ? "ul-nav-link--active" : ""}`}
+              onClick={() => navigate("portal")}
+            >
+              My campaigns
+            </button>
+            {view === "dealer" ? (
+              <button type="button" className="ul-nav-link ul-nav-link--active">
+                Find my customers
+              </button>
+            ) : null}
+          </nav>
+        </header>
+      )}
 
-        <nav className="ul-nav-row" aria-label="Upgrade Loop workspaces">
-          <button
-            type="button"
-            className={`ul-nav-link ${view === "brand" ? "ul-nav-link--active" : ""}`}
-            onClick={() => navigate("brand")}
-          >
-            Brand Cloud
-          </button>
-          <button
-            type="button"
-            className={`ul-nav-link ${view === "dealer" ? "ul-nav-link--active" : ""}`}
-            onClick={() => navigate("dealer")}
-          >
-            Dealer Local
-          </button>
-          <button
-            type="button"
-            className={`ul-nav-link ${view === "consumer" ? "ul-nav-link--active" : ""}`}
-            onClick={() => navigate("consumer")}
-          >
-            Consumer Landing
-          </button>
-        </nav>
-      </header>
+      {role === "consumer" && (
+        <header className="ul-header ul-header--consumer">
+          <div className="ul-header__inner ul-header__inner--single">
+            <span className="ul-wordmark ul-wordmark--static">{dealer.name.toUpperCase()}</span>
+            <span className="ul-header__meta">Upgrade for your Transparent</span>
+          </div>
+        </header>
+      )}
+
+      {role === "none" && (
+        <header className="ul-header">
+          <div className="ul-header__inner ul-header__inner--single">
+            <span className="ul-wordmark ul-wordmark--static">UPGRADE LOOP</span>
+          </div>
+        </header>
+      )}
 
       <main className="ul-main" style={{ flex: 1, width: "100%" }}>
+        {view === "entry" && (
+          <EntryView
+            onEnterBrand={() => navigate("brand")}
+            onEnterDealer={(id) => navigate("portal", id)}
+            onOpenSampleCustomerLink={() => navigate("consumer", DEMO_DEALER_ID, DEFAULT_CAMPAIGN)}
+          />
+        )}
+
         {view === "brand" && (
           <BrandCloudView
             onLaunchDealerLocal={(dId, cId) => navigate("dealer", dId, cId)}
@@ -141,10 +186,16 @@ const UpgradeLoopShell: React.FC = () => {
           />
         )}
 
+        {view === "portal" && (
+          <DealerPortalView dealerId={dealer.id} onOpenCampaign={(cId) => navigate("dealer", dealer.id, cId)} />
+        )}
+
         {view === "dealer" && (
           <DealerLocalView
-            initialDealerId={activeDealerId}
-            initialCampaignId={activeCampaignId}
+            key={`${dealer.id}-${campaignId}`}
+            initialDealerId={dealer.id}
+            initialCampaignId={campaignId}
+            lockDealer
             onOpenConsumerPreview={(dId, cId) => navigate("consumer", dId, cId)}
             onBackToBrand={() => navigate("brand")}
           />
@@ -152,12 +203,10 @@ const UpgradeLoopShell: React.FC = () => {
 
         {view === "consumer" && (
           <ConsumerLandingView
-            dealerId={activeDealerId}
-            campaignId={activeCampaignId}
+            dealerId={dealer.id}
+            campaignId={campaignId}
             onViewBrandSales={() => navigate("brand")}
-            onBackToDealer={() =>
-              navigate("dealer", activeDealerId, activeCampaignId)
-            }
+            onBackToDealer={() => navigate("dealer", dealer.id, campaignId)}
           />
         )}
       </main>
@@ -165,13 +214,20 @@ const UpgradeLoopShell: React.FC = () => {
       <footer className="ul-footer">
         <div className="ul-footer__inner">
           <div>
-            <strong>Upgrade Loop 2.0</strong> — Privacy-first AI Sales Agent for Dealer
-            Networks. Don&apos;t give dealers another tool to manage. Give them another
-            opportunity to sell.
+            <strong>Upgrade Loop</strong> — sold to brands, used free by their stores. Don&apos;t
+            give dealers another tool to manage. Give them another opportunity to sell.
           </div>
           <div>
-            Independent Sales Hackathon prototype · Simulated synthetic data only · Not an
-            official Transparent storefront
+            Independent Sales Hackathon prototype | Store figures from Vainu, orders simulated | Not
+            an official Transparent service
+            {role !== "none" ? (
+              <>
+                {" | "}
+                <button type="button" className="ul-link-inline" onClick={() => navigate("entry")}>
+                  Demo: switch role
+                </button>
+              </>
+            ) : null}
           </div>
         </div>
       </footer>

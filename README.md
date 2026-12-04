@@ -17,6 +17,8 @@ Built for the Stockholm Sales Hackathon (December 2026) using the Placeholder De
 | Dealer (store) | Invited by the brand, free, no account | Dealer Local: opened from a campaign link, used per campaign |
 | End customer | Receives the dealer's message | Consumer Landing: upgrade page and checkout |
 
+The app opens on a demo sign-in page with two doors: **Sign in as Transparent** (Brand Cloud) or **Open as this store** (dealer portal for one store). Each door has its own header and navigation; a store never sees other stores or the brand's planning views. Consumer pages have no navigation and are opened from a store's link.
+
 ## Architecture
 
 - **Brand Cloud (`src/views/BrandCloudView.tsx`)** — Publish deterministic compatibility rules, manage modular upgrade campaigns, generate zero-PII message templates, view dealer-approved aggregate counts (`Unknown` for non-participating stores), and track attributed orders & commissions.

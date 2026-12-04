@@ -31,6 +31,8 @@ interface DealerLocalViewProps {
   initialCampaignId: string;
   onOpenConsumerPreview: (dealerId: string, campaignId: string) => void;
   onBackToBrand: () => void;
+  /** Dealer portal mode: the store is fixed and only its invited campaigns are listed */
+  lockDealer?: boolean;
 }
 
 type FilterKey = "eligible" | "unknown_config" | "already_upgraded" | "unverified_consent" | "duplicate" | "all";
@@ -40,6 +42,7 @@ export const DealerLocalView: React.FC<DealerLocalViewProps> = ({
   initialCampaignId,
   onOpenConsumerPreview,
   onBackToBrand,
+  lockDealer = false,
 }) => {
   const {
     products,
@@ -341,7 +344,7 @@ export const DealerLocalView: React.FC<DealerLocalViewProps> = ({
       <section className="ul-hero-band">
         <div>
           <div className="ul-kicker">
-            Upgrade Loop Local · Zero-Install Offline Dealer Tool
+            Invitation from Transparent · Runs on your computer, works offline
           </div>
           <h1 className="t-h1">{campaign.title}</h1>
           <p style={{ margin: "12px 0 0", maxWidth: 660, color: "var(--color-ink-muted)" }}>
@@ -352,23 +355,27 @@ export const DealerLocalView: React.FC<DealerLocalViewProps> = ({
         </div>
 
         <div className="ul-actions-row">
-          <HairlineSelect
-            aria-label="Select dealer"
-            value={dealer.id}
-            onChange={(e) => setDealerId(e.target.value)}
-            options={dealers.map((d) => ({
-              label: `${d.name} (${Math.round(d.commissionRate * 100)}%)`,
-              value: d.id,
-            }))}
-          />
+          {lockDealer ? null : (
+            <HairlineSelect
+              aria-label="Select dealer"
+              value={dealer.id}
+              onChange={(e) => setDealerId(e.target.value)}
+              options={dealers.map((d) => ({
+                label: `${d.name} (${Math.round(d.commissionRate * 100)}%)`,
+                value: d.id,
+              }))}
+            />
+          )}
           <HairlineSelect
             aria-label="Select campaign"
             value={campaign.id}
             onChange={(e) => setCampaignId(e.target.value)}
-            options={campaigns.map((c) => ({
-              label: c.title,
-              value: c.id,
-            }))}
+            options={campaigns
+              .filter((c) => !lockDealer || dealer.invitedCampaignIds.includes(c.id) || c.id === campaign.id)
+              .map((c) => ({
+                label: c.title,
+                value: c.id,
+              }))}
           />
         </div>
       </section>
@@ -842,7 +849,7 @@ export const DealerLocalView: React.FC<DealerLocalViewProps> = ({
                     className="ul-link-inline"
                     onClick={onBackToBrand}
                   >
-                    View updated Brand Cloud →
+                    Demo: see it in Transparent's view →
                   </button>
                 ) : null}
               </div>

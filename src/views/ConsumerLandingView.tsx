@@ -253,7 +253,7 @@ export const ConsumerLandingView: React.FC<ConsumerLandingViewProps> = ({
 
               <div className="ul-actions-row" style={{ marginTop: 16 }}>
                 <SolidButton onClick={onViewBrandSales}>
-                  Verify in Brand Cloud
+                  Demo: see it in Transparent's view
                 </SolidButton>
                 <DotMatrixButton onClick={handleSimulatePurchase}>
                   Test duplicate guard
@@ -315,7 +315,7 @@ export const ConsumerLandingView: React.FC<ConsumerLandingViewProps> = ({
 
       <div style={{ marginTop: 28 }}>
         <button type="button" className="ul-link-inline" onClick={onBackToDealer}>
-          ← Back to Dealer Local tool
+          Demo: back to the store's view
         </button>
       </div>
     </div>
