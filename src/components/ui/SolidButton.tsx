@@ -2,14 +2,17 @@ import React from "react";
 
 export interface SolidButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "black" | "white";
+  /**
+   * black: ink transaction button (default).
+   * white: inverse, for dark panels.
+   * key: the rust key button. At most one per screen, only for the step that
+   * commits a decision (publish, submit, place order).
+   */
+  variant?: "black" | "white" | "key";
   fullWidth?: boolean;
 }
 
-/**
- * Transparent's monolithic 0px-radius solid CTA button (.cta-button).
- * Use for primary conversion/submission actions (Add to Cart, Explore, Send).
- */
+/** Placeholder solid square button. No radius, no shadow, no gradient. */
 export const SolidButton: React.FC<SolidButtonProps> = ({
   variant = "black",
   fullWidth = false,
@@ -21,6 +24,7 @@ export const SolidButton: React.FC<SolidButtonProps> = ({
   const classes = [
     "t-cta-button",
     variant === "white" ? "t-cta-button--white" : "",
+    variant === "key" ? "t-cta-button--key" : "",
     fullWidth ? "t-cta-button--full" : "",
     className,
   ]

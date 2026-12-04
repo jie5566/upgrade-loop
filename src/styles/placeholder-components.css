@@ -1,0 +1,283 @@
+
+/* Placeholder — component styles. Values come from tokens.css; nothing here re-declares a token. */
+
+.ds-root {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+.ds-root *, .ds-root *::before, .ds-root *::after { box-sizing: border-box; }
+
+.ms {
+  font-family: "Material Symbols Outlined";
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1;
+  font-variation-settings: "opsz" 20;
+  user-select: none;
+}
+
+/* ───────── Dash frame (the signature control) ─────────
+   Ten short dashes ride a path around the button's edge.
+   offset-rotate:auto turns each dash to follow the edge it sits on,
+   so they are horizontal on top/bottom and vertical on the sides.
+   Hover sets the dashes running clockwise around the edge; on leave they
+   stop where they are (the animation pauses, so nothing snaps back). */
+.ds-dash {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 40px;
+  padding: 0 var(--space-md);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+}
+.ds-dash--sm { width: 120px; height: 32px; }
+.ds-dash__frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ds-dash__frame i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dash-length);
+  height: var(--dash-weight);
+  background: currentColor;
+  offset-path: inset(0);
+  offset-anchor: center;
+  offset-rotate: auto;
+  offset-distance: calc(var(--n, 0) * 10% + 5%);
+  animation: ds-dash-run 6s linear infinite paused;
+}
+@keyframes ds-dash-run {
+  from { offset-distance: calc(var(--n, 0) * 10% + 5%); }
+  to   { offset-distance: calc(var(--n, 0) * 10% + 105%); }
+}
+.ds-dash__frame i:nth-child(2)  { --n: 1; }
+.ds-dash__frame i:nth-child(3)  { --n: 2; }
+.ds-dash__frame i:nth-child(4)  { --n: 3; }
+.ds-dash__frame i:nth-child(5)  { --n: 4; }
+.ds-dash__frame i:nth-child(6)  { --n: 5; }
+.ds-dash__frame i:nth-child(7)  { --n: 6; }
+.ds-dash__frame i:nth-child(8)  { --n: 7; }
+.ds-dash__frame i:nth-child(9)  { --n: 8; }
+.ds-dash__frame i:nth-child(10) { --n: 9; }
+.ds-dash:hover .ds-dash__frame i,
+.ds-dash:focus-visible .ds-dash__frame i,
+.ds-dash.is-hover .ds-dash__frame i { animation-play-state: running; }
+.ds-dash:hover .ds-dash__label,
+.ds-dash.is-hover .ds-dash__label { font-weight: 500; }
+.ds-dash:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.ds-dash:disabled, .ds-dash[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.ds-dash:disabled .ds-dash__frame i, .ds-dash[aria-disabled="true"] .ds-dash__frame i { animation: none; }
+.ds-dash--on-ink { color: var(--surface); }
+
+/* Browsers without offset-path: static dashes on the four edges, no glide. */
+@supports not (offset-path: inset(0)) {
+  .ds-dash__frame i { display: none; }
+  .ds-dash__frame {
+    background:
+      repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 40px) 17px 0 / 100% 2px no-repeat,
+      repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 40px) 17px 100% / 100% 2px no-repeat;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-dash__frame i, .ds-icon-btn__frame i { animation: none !important; }
+}
+
+/* ───────── Icon button: 32 × 32, four dashes at the edge midpoints ───────── */
+.ds-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ds-icon-btn__frame { position: absolute; inset: 0; pointer-events: none; }
+.ds-icon-btn__frame i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dash-length);
+  height: var(--dash-weight);
+  background: currentColor;
+  offset-path: inset(0);
+  offset-anchor: center;
+  offset-rotate: auto;
+  offset-distance: calc(var(--n, 0) * 25% + 12.5%);
+  animation: ds-icon-run 4s linear infinite paused;
+}
+@keyframes ds-icon-run {
+  from { offset-distance: calc(var(--n, 0) * 25% + 12.5%); }
+  to   { offset-distance: calc(var(--n, 0) * 25% + 112.5%); }
+}
+.ds-icon-btn__frame i:nth-child(2) { --n: 1; }
+.ds-icon-btn__frame i:nth-child(3) { --n: 2; }
+.ds-icon-btn__frame i:nth-child(4) { --n: 3; }
+.ds-icon-btn:hover .ds-icon-btn__frame i,
+.ds-icon-btn:focus-visible .ds-icon-btn__frame i,
+.ds-icon-btn.is-hover .ds-icon-btn__frame i { animation-play-state: running; }
+.ds-icon-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@supports not (offset-path: inset(0)) {
+  .ds-icon-btn__frame i:nth-child(1) { transform: translate(13px, 0); }
+  .ds-icon-btn__frame i:nth-child(2) { transform: translate(28px, 15px) rotate(90deg); }
+  .ds-icon-btn__frame i:nth-child(3) { transform: translate(13px, 30px); }
+  .ds-icon-btn__frame i:nth-child(4) { transform: translate(-2px, 15px) rotate(90deg); }
+}
+
+/* ───────── Solid buttons ───────── */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: 44px;
+  padding: 0 var(--space-lg);
+  border: var(--hairline-weight) solid var(--ink);
+  border-radius: var(--radius-none);
+  background: var(--ink);
+  color: var(--surface-mist);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ds-btn:hover, .ds-btn.is-hover { background: var(--ink-carbon); border-color: var(--ink-carbon); color: var(--surface); }
+.ds-btn:focus-visible, .ds-btn.is-focus { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ds-btn--sm { height: 28px; padding: 0 var(--space-md); font-size: 12px; line-height: 16px; }
+.ds-btn--lg { height: 52px; padding: 0 var(--margin); }
+.ds-btn--block { width: 100%; }
+.ds-btn--outline { background: var(--surface); color: var(--ink); }
+.ds-btn--outline:hover, .ds-btn--outline.is-hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.ds-btn--inverse { background: var(--surface); color: var(--ink-carbon); border-color: var(--surface); }
+.ds-btn--inverse:hover, .ds-btn--inverse.is-hover { background: var(--surface-mist); border-color: var(--surface-mist); color: var(--ink); }
+.ds-btn--inverse:focus-visible, .ds-btn--inverse.is-focus { outline-color: var(--surface); }
+.ds-btn--key { background: var(--key-rust); border-color: var(--key-rust); color: var(--on-key); }
+.ds-btn--key:hover, .ds-btn--key.is-hover { background: var(--key-rust-press); border-color: var(--key-rust-press); color: var(--on-key); }
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] {
+  background: var(--silver); border-color: var(--silver); color: var(--surface); cursor: default;
+}
+
+/* ───────── Text field ───────── */
+.ds-field { display: flex; flex-direction: column; gap: var(--space-xs); }
+.ds-field__label { font-family: var(--font-display); font-size: 11px; line-height: 16px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); }
+.ds-field__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border-bottom: var(--hairline-weight) solid var(--ink);
+  padding-bottom: 1px;
+}
+.ds-field__row:focus-within, .ds-field.is-focus .ds-field__row { border-bottom-width: 2px; padding-bottom: 0; }
+.ds-field__input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 var(--space-xs);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink-charcoal);
+}
+.ds-field__input::placeholder { color: var(--text-placeholder); }
+.ds-field__help { font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--text-muted); }
+.ds-field.is-error .ds-field__row { border-bottom-color: var(--error); }
+.ds-field.is-error .ds-field__input, .ds-field.is-error .ds-field__help, .ds-field.is-error .ms { color: var(--error); }
+.ds-field.is-error .ds-field__help { font-family: var(--font-body); font-size: 12px; }
+
+/* ───────── Selectors: boxed select, variant switch, breadcrumb, trust line ───────── */
+.ds-select {
+  appearance: none;
+  height: 40px;
+  min-width: 240px;
+  padding: 0 36px 0 var(--space-sm);
+  border: var(--hairline-weight) solid var(--silver);
+  border-radius: var(--radius-none);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 12px center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+}
+.ds-select:focus { outline: 0; border-color: var(--ink); }
+.ds-pipes { display: flex; flex-wrap: wrap; align-items: center; font-family: var(--font-body); font-size: 12px; line-height: 17px; color: var(--text-muted); }
+.ds-pipes > * + *::before { content: "|"; margin: 0 var(--space-sm); color: var(--silver); }
+.ds-pipes a { color: inherit; text-decoration: none; }
+.ds-pipes a:hover { color: var(--ink); }
+.ds-pipes [aria-current], .ds-pipes .is-strong { color: var(--ink); }
+.ds-variant button {
+  border: 0; background: none; padding: 0 0 2px; cursor: pointer;
+  font: inherit; color: var(--text-muted);
+  border-bottom: var(--hairline-weight) solid transparent;
+}
+.ds-variant button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* ───────── Corner dashes (static registration marks) ───────── */
+.ds-corners { position: relative; }
+.ds-corners::before, .ds-corners::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--dash-weight);
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor, currentColor) left / var(--dash-length) 100% no-repeat,
+    linear-gradient(currentColor, currentColor) right / var(--dash-length) 100% no-repeat;
+}
+.ds-corners::before { top: 0; }
+.ds-corners::after { bottom: 0; }
+
+/* ───────── Accordion ───────── */
+.ds-accordion { display: flex; flex-direction: column; gap: var(--space-md); }
+.ds-acc { color: var(--ink); background: var(--surface); }
+.ds-acc__head {
+  display: flex; align-items: center; gap: var(--space-lg);
+  width: 100%; padding: 18px var(--space-sm);
+  border: 0; background: none; cursor: pointer; color: inherit; text-align: left;
+}
+.ds-acc__idx { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+.ds-acc__title { flex: 1; font-family: var(--font-display); font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; }
+.ds-acc__body { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-lg); padding: 0 var(--space-sm) var(--space-md); }
+.ds-acc[data-open="false"] .ds-acc__body { display: none; }
+.ds-spec { display: flex; justify-content: space-between; gap: var(--space-md); padding: 10px var(--space-xs); border-top: var(--hairline-weight) solid var(--hairline); font-size: 12px; }
+.ds-spec dt { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+.ds-spec dd { margin: 0; font-weight: 500; text-align: right; }
+
+/* ───────── Product plinth ───────── */
+.ds-plinth { display: flex; flex-direction: column; background: var(--surface-plinth); color: var(--ink); }
+.ds-plinth__top { display: flex; justify-content: space-between; padding: 12px; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+.ds-plinth__rating { font-family: var(--font-display); font-size: 11px; color: var(--ink); }
+.ds-plinth__media { margin: var(--space-sm) var(--margin) 0; aspect-ratio: 16 / 11; background: var(--surface-mist); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ds-plinth__media img { width: 100%; height: 100%; object-fit: cover; }
+.ds-plinth__dims { margin: var(--space-sm) var(--margin) 0; font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+.ds-plinth__bar { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--space-xs) var(--space-md); padding: var(--space-lg) 12px 12px; }
+.ds-plinth__name { font-family: var(--font-display); font-size: 16px; line-height: 22px; }
+.ds-plinth__price { font-family: var(--font-display); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.ds-plinth__finish { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }

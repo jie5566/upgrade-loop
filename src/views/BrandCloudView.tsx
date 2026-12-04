@@ -676,7 +676,7 @@ export const BrandCloudView: React.FC<BrandCloudViewProps> = ({
                   />
                 </div>
               </div>
-              <SolidButton type="submit" disabled={generatingTemplate}>
+              <SolidButton type="submit" variant="key" disabled={generatingTemplate}>
                 {generatingTemplate ? "Generating template..." : "Publish campaign"}
               </SolidButton>
             </form>

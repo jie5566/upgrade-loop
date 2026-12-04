@@ -216,7 +216,7 @@ export const ConsumerLandingView: React.FC<ConsumerLandingViewProps> = ({
           </div>
 
           {!confirmedOrder ? (
-            <SolidButton fullWidth onClick={handleSimulatePurchase}>
+            <SolidButton fullWidth variant="key" onClick={handleSimulatePurchase}>
               Simulate purchase — {formatSek(campaign.priceSek)}
             </SolidButton>
           ) : (

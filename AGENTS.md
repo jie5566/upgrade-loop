@@ -1,21 +1,25 @@
-# AGENTS.md — Transparent `upgrade-loop` Project Guide
+# AGENTS.md — `upgrade-loop` Project Guide
 
-This repository builds **`upgrade-loop`** (Transparent's digital product card and modular upgrade experience) using the **Transparent Design System** extracted from `https://transpa.rent/` and synced with Stitch project `upgrade-loop` (`9059860485795982093`, Design System `assets/4671168636993414257`).
+This repository builds **`upgrade-loop`**, a sales tool that helps premium brands such as Transparent sell modular upgrades through their dealer network. The UI uses the **Placeholder Design System** (the user's own Claude design system). It replaced the earlier Transparent website extraction on 2026-12-04.
 
 ## Source of Truth (Read Before Writing Any UI)
-1. **Design Specification:** `.stitch/DESIGN.md`
-2. **Visual Specimen Reference:** `.stitch/designs/ui-kit-specimen.png` and `.stitch/designs/ui-kit-specimen.html`
-3. **Design Tokens & Core Styles:** `src/styles/tokens.css` and `src/styles/transparent-ui.css`
-4. **Reusable UI Primitives:** `src/components/ui/` (`DotMatrixButton`, `DotIconButton`, `SolidButton`, `UnderlineInput`, `HairlineSelect`, `ProductPlinthCard`, `SpecAccordion`, `PipeList`)
+1. **Design specification:** `.stitch/DESIGN.md`
+2. **Tokens:** `src/styles/tokens.css` (full token file: `.stitch/placeholder-tokens.json`)
+3. **Component styles:** `src/styles/placeholder-components.css` (`ds-*` classes) and `src/styles/transparent-ui.css` (`t-*` app primitives)
+4. **Reusable UI primitives:** `src/components/ui/` (`DashButton`, `DashIconButton`, `SolidButton`, `UnderlineInput`, `HairlineSelect`, `ProductPlinthCard`, `SpecAccordion`, `PipeList`). `DotMatrixButton` / `DotIconButton` are legacy aliases of the dash buttons.
+5. **Old reference (superseded):** `.stitch/designs/ui-kit-specimen.*`
 
 ## Non-Negotiable Visual Rules
-- **Always reuse `src/components/ui/` primitives and `src/styles/tokens.css` variables** before writing custom CSS or one-off components.
-- **Zero-radius brutalist geometry:** Strictly `border-radius: 0px` on all buttons, cards, inputs, selects, modals, and containers. Never introduce `rounded-*` classes, pill badges, or drop shadows (`box-shadow: none` everywhere).
-- **Canvas vs. Surface polarity:** Page canvas is pure white (`#ffffff`, `--color-canvas`). Product plinths, catalog headers, and footers are flat borderless studio plaster (`#f9f9f9`, `--color-plinth`) separated by crisp `15px` (`--gutter`) white channels. Never invert this relationship.
-- **Strictly achromatic chrome:** Use only `#ffffff`, `#f9f9f9`, `#eeeeee`, `#dadada`, `#cccccc`, `#777777`, `#242424`, `#111111`, and `#000000` for UI chrome. Reserve `#ff0000` strictly for red hardware finish swatches.
-- **Signature Dot-Matrix Interactive Buttons:** Use `DotMatrixButton` (`.grid-interactive.btn-dot-matrix.grid-spin-25` — transparent fill, zero solid border, 5 top + 5 bottom `2px` black dots, clockwise dot glide on hover) for card `Explore` actions and secondary interactive controls. Use `DotIconButton` (4 corner `2px` dots) for square icon controls. Use `SolidButton` (`#000000` fill, `#eeeeee` text, `0px` radius) for primary purchase/submit CTAs.
-- **Typography & Case Discipline:**
-  - Display / Headlines / CTAs: `--font-display` (`Grtsk Tera` with fallback `Syne` / `Montserrat`), tight `line-height: 1` on headings (`40px` H1, `34px` H2, `21px` H3, `17px` price).
-  - Body / Nav / Metadata: `--font-body` (`Grtsk Exa` with fallback `Archivo Narrow` / `Inter`), generous `line-height: 1.7` (`15px / 25.5px`) on body copy, `1.3` on nav (`18px`), `1.0` on card metadata (`13px`).
-  - Keep headings, navigation, and button labels in **sentence case** (`All products`, `Add to Cart`, `Explore`, `Modular System`). Only the `TRANSPARENT` wordmark and technical accordion headers (`CONNECTIVITY`, `MODULAR UPGRADES`) are uppercase.
-- **Inline Metadata:** Use `PipeList` (`|`) with `1px solid #000000` active underline for finish selectors, breadcrumbs, and trust specs — never chips or rounded pills.
+- **Reuse `src/components/ui/` primitives and `tokens.css` variables** before writing custom CSS.
+- **Square everywhere:** `border-radius: 0`. No shadows, no gradients. Elevation comes only from tonal steps (`surface` → `surface-plinth` → `ink`).
+- **Achromatic chrome:** `#ffffff`, `#f9f9f9`, `#eeeeee`, `#eaeaea`, `#dadada`, `#6e6e6e`, `#242424`, `#111111`, `#000000`. Colour comes from product photography and finish swatches.
+- **One rust key button per screen** (`SolidButton variant="key"`, `#a4472b`), only on the action that commits a decision. Never use rust for text, links, badges, charts or errors. Errors use `#ba1a1a` with an icon and words.
+- **Dash frame:** `DashButton` (ten 6 × 2px dashes, run clockwise on hover) for exploring and secondary actions; solid ink `SolidButton` for transactions.
+- **Type:** Jost (`--font-display`) for headlines, labels, buttons, eyebrows and prices; Inter (`--font-body`) for reading text; JetBrains Mono (`--font-mono`) for figures, dimensions and specs; Noto Sans SC for Chinese. Headlines regular or medium, never bold. One 40px display headline per page.
+- **Case:** sentence case for headlines, buttons and nav. UPPERCASE only for eyebrows and the wordmark, always letter-spaced.
+- **Inline metadata:** pipe-separated (`PipeList`), never chips or pills.
+- **Copy:** calm, factual, specific. No emoji, no exclamation marks. Prices as `12 000 kr` or `12 000 SEK` with tabular numerals.
+
+## Data rules
+- Dealer company figures (revenue, growth, margin, staff) come from **Vainu**, queried 2026-12-03, stored as a snapshot in `src/data/vainuDealers.ts`. Always show the source and date next to them.
+- Customer orders, aggregate reports and attributed orders remain **synthetic demo data**.

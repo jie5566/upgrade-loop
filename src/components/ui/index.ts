@@ -1,5 +1,10 @@
-export { DotMatrixButton, DotIconButton } from "./DotMatrixButton";
-export type { DotMatrixButtonProps, DotIconButtonProps } from "./DotMatrixButton";
+export { DashButton, DashIconButton, DotMatrixButton, DotIconButton } from "./DotMatrixButton";
+export type {
+  DashButtonProps,
+  DashIconButtonProps,
+  DotMatrixButtonProps,
+  DotIconButtonProps,
+} from "./DotMatrixButton";
 
 export { SolidButton } from "./SolidButton";
 export type { SolidButtonProps } from "./SolidButton";

@@ -1,86 +1,95 @@
 import React from "react";
 
-export interface DotMatrixButtonProps
+/**
+ * Placeholder dash-frame controls.
+ *
+ * DashButton: ten 6 × 2px dashes ride the button edge and run clockwise on hover
+ * or keyboard focus. Use it for exploring and secondary actions, never for a commit.
+ * DashIconButton: 32 × 32, four dashes at the edge midpoints.
+ *
+ * The older names DotMatrixButton / DotIconButton are kept as aliases so existing
+ * views keep working.
+ */
+
+export interface DashButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Label rendered centered inside the 10-dot perimeter (sentence case). */
+  /** Label, sentence case. */
   children: React.ReactNode;
-  /** Enables the .grid-spin-25 clockwise perimeter glide on hover (default: true). */
+  /** Compact 120 × 32 size. */
+  size?: "default" | "sm";
+  /** Use on ink / ink-carbon panels. */
+  onInk?: boolean;
+  /** Kept for API compatibility with the old dot button; the dashes always run on hover. */
   spinOnHover?: boolean;
 }
 
-/**
- * Transparent's signature 10-dot interactive button (.grid-interactive.btn.grid-spin-25).
- * Transparent fill, zero solid border, 5 top + 5 bottom 2px dots, clockwise hover glide.
- */
-export const DotMatrixButton: React.FC<DotMatrixButtonProps> = ({
+export const DashButton: React.FC<DashButtonProps> = ({
   children,
-  spinOnHover = true,
+  size = "default",
+  onInk = false,
+  spinOnHover: _spinOnHover,
   className = "",
   type = "button",
+  style,
   ...rest
 }) => {
   const classes = [
-    "grid-interactive",
-    "btn-dot-matrix",
-    spinOnHover ? "grid-spin-25" : "",
+    "ds-dash",
+    size === "sm" ? "ds-dash--sm" : "",
+    onInk ? "ds-dash--on-ink" : "",
     className,
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <button type={type} className={classes} {...rest}>
-      <span className="dot d-1" aria-hidden="true" />
-      <span className="dot d-t-1" aria-hidden="true" />
-      <span className="dot d-t-2" aria-hidden="true" />
-      <span className="dot d-t-3" aria-hidden="true" />
-      <span className="dot d-2" aria-hidden="true" />
-      <span>{children}</span>
-      <span className="dot d-4" aria-hidden="true" />
-      <span className="dot d-b-1" aria-hidden="true" />
-      <span className="dot d-b-2" aria-hidden="true" />
-      <span className="dot d-b-3" aria-hidden="true" />
-      <span className="dot d-3" aria-hidden="true" />
+    <button
+      type={type}
+      className={classes}
+      // Labels in this app can be longer than the 160px spec width; let the button grow
+      style={{ width: "auto", minWidth: size === "sm" ? 120 : 160, ...style }}
+      {...rest}
+    >
+      <span className="ds-dash__frame" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, i) => (
+          <i key={i} />
+        ))}
+      </span>
+      <span className="ds-dash__label">{children}</span>
     </button>
   );
 };
 
-export interface DotIconButtonProps
+export interface DashIconButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Minimalist line icon rendered inside the 32x32 4-corner dot frame. */
+  /** Line icon rendered inside the 32 × 32 frame. */
   children: React.ReactNode;
-  /** Accessible label required for icon-only controls. */
+  /** Accessible label is required for icon-only controls. */
   "aria-label": string;
-  /** Uses .grid-spin corner rotation instead of outward 2px expand on hover. */
+  /** Kept for API compatibility. */
   spinOnHover?: boolean;
 }
 
-/**
- * Transparent's 32x32 4-corner micro-dot icon control (media pause/mute, close, etc.).
- */
-export const DotIconButton: React.FC<DotIconButtonProps> = ({
+export const DashIconButton: React.FC<DashIconButtonProps> = ({
   children,
-  spinOnHover = false,
+  spinOnHover: _spinOnHover,
   className = "",
   type = "button",
   ...rest
-}) => {
-  const classes = [
-    "grid-interactive",
-    "btn-dot-icon",
-    spinOnHover ? "grid-spin" : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+}) => (
+  <button type={type} className={["ds-icon-btn", className].filter(Boolean).join(" ")} {...rest}>
+    <span className="ds-icon-btn__frame" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+    </span>
+    {children}
+  </button>
+);
 
-  return (
-    <button type={type} className={classes} {...rest}>
-      <span className="dot d-1" aria-hidden="true" />
-      <span className="dot d-2" aria-hidden="true" />
-      {children}
-      <span className="dot d-3" aria-hidden="true" />
-      <span className="dot d-4" aria-hidden="true" />
-    </button>
-  );
-};
+/* Legacy aliases */
+export const DotMatrixButton = DashButton;
+export const DotIconButton = DashIconButton;
+export type DotMatrixButtonProps = DashButtonProps;
+export type DotIconButtonProps = DashIconButtonProps;

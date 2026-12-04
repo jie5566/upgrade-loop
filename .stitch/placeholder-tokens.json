@@ -1,0 +1,75 @@
+{
+  "name": "Placeholder",
+  "version": 1,
+  "color": {
+    "themes": [{"id": "light", "name": "Light"}],
+    "tokens": [
+      {"name": "surface", "value": "#ffffff", "usage": "Page canvas, header on scroll, dialogs, dropdown fill, inverse button fill."},
+      {"name": "surface-plinth", "value": "#f9f9f9", "usage": "Product plinths, collection banners, footer canvas. Never put a border or shadow on it."},
+      {"name": "surface-mist", "value": "#eeeeee", "usage": "Hover fill on inverse (white) buttons; text on ink buttons (18.1:1 on ink)."},
+      {"name": "hairline", "value": "#eaeaea", "usage": "1px dividers between rows, header bottom rule, specimen frames. Decorative only, never the only edge of a control."},
+      {"name": "silver", "value": "#dadada", "usage": "Boxed select border, disabled button fill, inactive pagination marks."},
+      {"name": "ink", "value": "#000000", "usage": "Headings, body, nav, primary button fill, input underline, the dash frame. 21:1 on surface, 20:1 on surface-plinth."},
+      {"name": "ink-carbon", "value": "#111111", "usage": "Hover fill of ink buttons; the dark scrim panel."},
+      {"name": "ink-charcoal", "value": "#242424", "usage": "Typed text in inputs, secondary icons. 15.9:1 on surface."},
+      {"name": "text-muted", "value": "#6e6e6e", "usage": "Metadata, eyebrows, inactive nav, captions on surface (5.1:1) and surface-plinth (4.8:1). Not on surface-mist below 24px."},
+      {"name": "text-placeholder", "value": "#777777", "usage": "Input placeholders only. 4.48:1 on surface, a hair under 4.5:1: kept from the source, never use it for real content."},
+      {"name": "key-rust", "value": "#a4472b", "usage": "THE key colour. Fill of the one decision button on a screen (place order, confirm). White on it 6.0:1. Never text, links, icons, hover tints, decoration or errors."},
+      {"name": "key-rust-press", "value": "#8f3a22", "usage": "Hover and pressed fill of the key button. White on it 7.5:1."},
+      {"name": "on-key", "value": "#ffffff", "usage": "Label on key-rust and key-rust-press."},
+      {"name": "error", "value": "#ba1a1a", "usage": "Validation text, error underline and error icon on surface (6.5:1). Always with an icon and words, so it is never confused with key-rust."}
+    ]
+  },
+  "type": {
+    "fonts": [],
+    "families": {
+      "display": "\"Jost\", \"Noto Sans SC\", system-ui, sans-serif",
+      "body": "\"Inter\", \"Noto Sans SC\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace",
+      "cjk": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif"
+    },
+    "groups": [
+      {"name": "Display", "family": "display", "styles": [
+        {"name": "wordmark", "fontSize": "19px", "lineHeight": "24px", "fontWeight": 400, "letterSpacing": "0.35em", "sample": "PLACEHOLDER", "usage": "The wordmark, uppercase, centred in the header and footer."},
+        {"name": "display-lg", "fontSize": "40px", "lineHeight": "48px", "fontWeight": 400, "sample": "All products", "usage": "H1, one per page, sentence case."},
+        {"name": "headline-md", "fontSize": "32px", "lineHeight": "40px", "fontWeight": 500, "letterSpacing": "-0.01em", "sample": "The Placeholder Sound", "usage": "H2 section headlines."},
+        {"name": "headline-sm", "fontSize": "22px", "lineHeight": "28px", "fontWeight": 500, "sample": "Placeholder Speaker White", "usage": "H3, product title on the detail page."},
+        {"name": "price", "fontSize": "20px", "lineHeight": "24px", "fontWeight": 600, "sample": "12 000 kr", "usage": "Prices, with tabular numerals."},
+        {"name": "label-md", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400, "letterSpacing": "0.02em", "sample": "Add to cart", "usage": "Button labels, nav links, sentence case."},
+        {"name": "label-sm", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 500, "letterSpacing": "0.02em", "sample": "Explore", "usage": "Dash-frame button label, compact actions."},
+        {"name": "eyebrow", "fontSize": "11px", "lineHeight": "16px", "fontWeight": 400, "letterSpacing": "0.25em", "sample": "STOCKHOLM, SE", "usage": "Uppercase eyebrows, accordion headers, footer column titles."}
+      ]},
+      {"name": "Text", "family": "body", "styles": [
+        {"name": "body-lg", "fontSize": "16px", "lineHeight": "26px", "fontWeight": 400, "sample": "Designed for circularity and permanence.", "usage": "Reading paragraphs, product stories."},
+        {"name": "body-md", "fontSize": "14px", "lineHeight": "22px", "fontWeight": 400, "sample": "Every component can be upgraded, repaired or recycled.", "usage": "Default UI text, selects, form values."},
+        {"name": "caption", "fontSize": "12px", "lineHeight": "17px", "fontWeight": 400, "sample": "Free shipping | Ships in 2–5 days", "usage": "Card metadata, legal, helper text."}
+      ]},
+      {"name": "Technical", "family": "mono", "styles": [
+        {"name": "spec", "fontSize": "10px", "lineHeight": "14px", "fontWeight": 400, "letterSpacing": "0.02em", "sample": "431 × 333 × 186 MM", "usage": "Dimensions, serials, module indexes (MOD-01, 01/03)."},
+        {"name": "spec-md", "fontSize": "11px", "lineHeight": "16px", "fontWeight": 400, "sample": "State: Rest / Border bottom 1px solid", "usage": "Spec annotations under components."}
+      ]},
+      {"name": "Chinese", "family": "cjk", "styles": [
+        {"name": "cjk-body", "fontSize": "15px", "lineHeight": "26px", "fontWeight": 400, "sample": "每一个部件都可以升级、维修或回收。", "usage": "Simplified Chinese body copy; Chinese headlines use the display family, which falls back to Noto Sans SC."},
+        {"name": "cjk-headline", "fontSize": "28px", "lineHeight": "38px", "fontWeight": 500, "sample": "为长久而设计", "usage": "Simplified Chinese headlines."}
+      ]}
+    ]
+  },
+  "spacing": {"tokens": [
+    {"name": "space-xs", "value": "4px", "usage": "Icon to label, label to underline."},
+    {"name": "space-sm", "value": "8px", "usage": "Tight stacks, header vertical padding."},
+    {"name": "gutter", "value": "15px", "usage": "White channel between plinths in the 3-column gallery. The modular unit."},
+    {"name": "space-md", "value": "16px", "usage": "Inline gaps between controls."},
+    {"name": "space-lg", "value": "24px", "usage": "Card inner padding on compact cards, grid gaps."},
+    {"name": "margin", "value": "30px", "usage": "Page side margin, plinth bottom-bar padding (2 × gutter)."},
+    {"name": "space-xl", "value": "32px", "usage": "Gap between nav links, between groups."},
+    {"name": "section", "value": "56px", "usage": "Minimum space between page sections."}
+  ]},
+  "radius": {"tokens": [
+    {"name": "radius-none", "value": "0px", "usage": "Everything: buttons, inputs, plinths, dialogs. The system is square."}
+  ]},
+  "stroke": {"tokens": [
+    {"name": "dash-length", "value": "6px", "usage": "Length of one dash in the dash frame (was a 2px dot)."},
+    {"name": "dash-weight", "value": "2px", "usage": "Thickness of a dash; same weight as the old dot."},
+    {"name": "hairline-weight", "value": "1px", "usage": "Dividers, input underline at rest, outline buttons."}
+  ]}
+}

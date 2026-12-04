@@ -830,6 +830,7 @@ export const DealerLocalView: React.FC<DealerLocalViewProps> = ({
 
               <div className="ul-actions-row">
                 <SolidButton
+                  variant="key"
                   disabled={!approveChecked}
                   onClick={handleApproveSubmitAggregate}
                 >

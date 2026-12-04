@@ -1,9 +1,10 @@
 /**
- * Upgrade Loop 2.0 — Application Layout & Domain Styles
- * Strictly adheres to .stitch/DESIGN.md & AGENTS.md:
- * - Zero border-radius (0px), zero drop shadows
- * - #ffffff canvas vs #f9f9f9 studio plinths with 15px white gutters
- * - Strictly achromatic chrome; Grtsk Tera (display) + Grtsk Exa (body/metadata)
+ * Upgrade Loop 2.0 — Application layout and domain styles
+ * Follows .stitch/DESIGN.md (Placeholder) and AGENTS.md:
+ * - Square everywhere, no shadows, no gradients
+ * - #ffffff surface vs #f9f9f9 plinths on 15px white channels
+ * - Achromatic chrome; rust only on the one commit button per screen
+ * - Jost (display), Inter (body), JetBrains Mono (figures)
  */
 
 *,
@@ -14,10 +15,6 @@
   box-shadow: none;
 }
 
-/* Preserve circular micro-dots inside .grid-interactive */
-.grid-interactive .dot {
-  border-radius: 50%;
-}
 
 /* Ensure SpecAccordion stretches full-width instead of inline-flex */
 .t-accordion.grid-interactive {
@@ -32,7 +29,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: var(--leading-body);
 }
 
@@ -65,8 +62,10 @@ body {
 
 .ul-wordmark {
   font-family: var(--font-display);
-  font-size: 20px;
-  letter-spacing: 0.14em;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
   text-align: center;
   color: var(--color-ink);
@@ -95,7 +94,6 @@ body {
 .ul-status-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
   background-color: var(--color-ink);
   display: inline-block;
 }
@@ -105,7 +103,8 @@ body {
 }
 
 .ul-status-dot--offline {
-  background-color: var(--color-ink);
+  background-color: transparent;
+  border: 1px solid var(--ink);
 }
 
 .ul-nav-row {
@@ -124,9 +123,10 @@ body {
   border: 0;
   border-bottom: 1px solid transparent;
   padding: 4px 0;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
   font-size: var(--text-nav);
-  font-weight: 300;
+  font-weight: 400;
   line-height: var(--leading-nav);
   color: var(--color-ink);
   cursor: pointer;
@@ -271,7 +271,7 @@ body {
 
 .ul-table th {
   text-align: left;
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--text-caption);
   color: var(--color-ink-muted);
   text-transform: uppercase;

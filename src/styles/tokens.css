@@ -1,73 +1,101 @@
 /**
- * Transparent Design System — CSS Design Tokens
- * Extracted from https://transpa.rent/ for project: upgrade-loop (Stitch: 9059860485795982093)
- * Source of truth: .stitch/DESIGN.md
+ * Placeholder Design System — CSS tokens
+ * Source of truth: .stitch/DESIGN.md (Placeholder, version 1)
+ *
+ * Monochrome and square. Product photography carries the colour.
+ * One rust key colour marks the single action on a screen that commits a decision.
+ *
+ * The first block holds the Placeholder token names.
+ * The second block keeps the older variable names used across the app,
+ * mapped onto Placeholder values, so existing views pick up the new system.
  */
 
 :root {
-  /* === Color Palette (Strictly Achromatic Monochrome) === */
-  --color-canvas: #ffffff;                  /* Gallery Pure White — page background, scrolled header */
-  --color-plinth: #f9f9f9;                  /* Acoustic Studio Plaster — cards, banners, footer */
-  --color-plinth-subtle: #fbfbfb;           /* Subtle surface lift */
-  --color-plinth-hover: #f5f5f5;            /* Icon-link / subtle surface hover */
-  --color-cta-fg: #eeeeee;                  /* Brushed Aluminum Mist — text on solid black CTA */
-  --color-surface-dim: #dadada;             /* Matte Anodized Silver */
-  --color-hairline-muted: #cccccc;          /* Glass Edge Hairline — subtle dividers, inactive dots */
-  --color-ink-muted: #777777;               /* Graphite Muted — secondary metadata, placeholders */
-  --color-ink-input: #242424;               /* Anodized Charcoal — entered form text */
-  --color-cta-hover: #111111;               /* Deep Matte Carbon — solid CTA hover fill */
-  --color-ink: #000000;                     /* Pure Architectural Black — primary ink, CTA, 1px rules */
+  /* === Colour (Placeholder) === */
+  --surface: #ffffff;          /* Page canvas, dialogs, inverse button fill */
+  --surface-plinth: #f9f9f9;   /* Product plinths, banners, footer. No border, no shadow */
+  --surface-mist: #eeeeee;     /* Hover fill on inverse buttons; label on ink buttons */
+  --hairline: #eaeaea;         /* 1px dividers. Decorative only */
+  --silver: #dadada;           /* Select border, disabled fill, inactive marks */
+  --ink: #000000;              /* Type, primary buttons, underlines, the dash frame */
+  --ink-carbon: #111111;       /* Hover fill of ink buttons; dark panel */
+  --ink-charcoal: #242424;     /* Typed input text, secondary icons */
+  --text-muted: #6e6e6e;       /* Metadata, eyebrows, captions (5.1:1 on surface) */
+  --text-placeholder: #777777; /* Input placeholders only */
+  --key-rust: #a4472b;         /* THE key colour. One commit button per screen */
+  --key-rust-press: #8f3a22;   /* Hover / pressed key button */
+  --on-key: #ffffff;           /* Label on the key button */
+  --error: #ba1a1a;            /* Validation only, always with an icon and words */
 
-  /* Hardware Swatch & Status (Use Sparingly) */
-  --color-swatch-red: #ff0000;              /* Signal Vermilion — red hardware finish swatch ONLY */
-  --color-status-positive: #7cad19;         /* Moss Olive — restrained availability/circularity cue */
-  --color-status-error: #ba1a1a;            /* Restrained inline validation error */
+  /* === Type (Placeholder) === */
+  --font-display: "Jost", "Noto Sans SC", system-ui, sans-serif;
+  --font-body: "Inter", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-cjk: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 
-  /* === Typography === */
-  /* Load Grtsk Tera / Grtsk Exa if licensed; falls back to wide/narrow geometric grotesques */
-  --font-display: "Grtsk Tera", "Syne", "Montserrat", sans-serif;
-  --font-body: "Grtsk Exa", "Archivo Narrow", "Inter", sans-serif;
+  /* === Spacing (Placeholder) === */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --gutter: 15px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --margin: 30px;
+  --space-xl: 32px;
+  --section: 56px;
 
-  /* Font Sizes */
-  --text-h1: 40px;
-  --text-h2: 34px;
-  --text-h3: 21px;
-  --text-price: 17px;
-  --text-cta: 16px;
-  --text-nav: 18px;
-  --text-body: 15px;
-  --text-caption: 13px;
+  /* === Shape & stroke (Placeholder) === */
+  --radius-none: 0px;
+  --dash-length: 6px;
+  --dash-weight: 2px;
+  --hairline-weight: 1px;
 
-  /* Line Heights */
-  --leading-tight: 1;                       /* H1, H2, H3, Price, Card Metadata */
-  --leading-nav: 1.3;                       /* Navigation links */
-  --leading-cta: 1.6;                       /* Button & accordion labels */
-  --leading-body: 1.7;                      /* Body paragraphs (15px / 25.5px) */
+  /* ======================================================================
+     Legacy aliases (older variable names, now pointing at Placeholder)
+     ====================================================================== */
+  --color-canvas: var(--surface);
+  --color-plinth: var(--surface-plinth);
+  --color-plinth-subtle: var(--surface-plinth);
+  --color-plinth-hover: var(--surface-mist);
+  --color-cta-fg: var(--surface-mist);
+  --color-surface-dim: var(--silver);
+  --color-hairline-muted: var(--hairline);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-input: var(--ink-charcoal);
+  --color-cta-hover: var(--ink-carbon);
+  --color-ink: var(--ink);
 
-  /* Letter Spacing */
+  /* Finish swatches only (product finishes, never UI chrome) */
+  --color-swatch-red: #ff0000;
+  /* Positive status is shown in ink; colour is reserved for the key button */
+  --color-status-positive: var(--ink);
+  --color-status-error: var(--error);
+
+  --text-h1: 40px;        /* display-lg 40/48 */
+  --text-h2: 32px;        /* headline-md 32/40 */
+  --text-h3: 22px;        /* headline-sm 22/28 */
+  --text-price: 20px;     /* price 20/24 */
+  --text-cta: 14px;       /* label-md 14/20 */
+  --text-nav: 14px;
+  --text-body: 14px;      /* body-md 14/22 */
+  --text-caption: 12px;   /* caption 12/17 */
+
+  --leading-tight: 1.2;
+  --leading-nav: 1.43;
+  --leading-cta: 1.43;
+  --leading-body: 1.57;
   --tracking-normal: 0;
 
-  /* === Shape & Elevation (Zero-Radius Brutalist Flatness) === */
-  --radius-none: 0px;
   --shadow-none: none;
-  --border-hairline: 1px solid #000000;
-  --border-hairline-focus: 2px solid #000000;
-  --border-hairline-muted: 1px solid #cccccc;
+  --border-hairline: 1px solid var(--ink);
+  --border-hairline-focus: 2px solid var(--ink);
+  --border-hairline-muted: 1px solid var(--hairline);
 
-  /* === Spacing Scale (15px Modular Rhythm) === */
-  --space-xs: 5px;
-  --space-sm: 7.5px;
-  --space-md: 15px;
-  --space-lg: 22.5px;
-  --space-xl: 30px;
-  --space-2xl: 56px;
-  --gutter: 15px;
-  --margin-mobile: 15px;
-  --margin-desktop: 35px;
+  --space-2xl: var(--section);
+  --margin-mobile: var(--gutter);
+  --margin-desktop: var(--margin);
 
-  /* === Motion === */
-  --transition-fast: 0.1s ease-in;
-  --transition-dot-expand: 0.1s linear;
-  --transition-dot-glide: 0.2s ease-out;
-  --transition-header: 0.2s ease;
+  --transition-fast: 0.15s linear;
+  --transition-dot-expand: 0.15s linear;
+  --transition-dot-glide: 0.15s linear;
+  --transition-header: 0.15s linear;
 }
