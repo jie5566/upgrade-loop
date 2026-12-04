@@ -18,6 +18,7 @@ import {
   generateCampaignTemplate,
 } from "../engine/templateGenerator";
 import { useCloudStore } from "../store/cloudStore";
+import { DEMO_DEALER_ID } from "../data/seedData";
 import type { CampaignTone } from "../types/domain";
 
 type BrandTab =
@@ -224,7 +225,7 @@ export const BrandCloudView: React.FC<BrandCloudViewProps> = ({
             }))}
           />
           <DotMatrixButton
-            onClick={() => onLaunchDealerLocal("dlr-hifi-sthlm", selectedCampaign.id)}
+            onClick={() => onLaunchDealerLocal(DEMO_DEALER_ID, selectedCampaign.id)}
           >
             Open Dealer Local
           </DotMatrixButton>
@@ -383,14 +384,14 @@ export const BrandCloudView: React.FC<BrandCloudViewProps> = ({
               <div className="ul-actions-row">
                 <SolidButton
                   onClick={() =>
-                    onLaunchDealerLocal("dlr-hifi-sthlm", selectedCampaign.id)
+                    onLaunchDealerLocal(DEMO_DEALER_ID, selectedCampaign.id)
                   }
                 >
                   Run Stockholm dealer demo
                 </SolidButton>
                 <DotMatrixButton
                   onClick={() =>
-                    onPreviewConsumer("dlr-hifi-sthlm", selectedCampaign.id)
+                    onPreviewConsumer(DEMO_DEALER_ID, selectedCampaign.id)
                   }
                 >
                   Consumer landing
@@ -744,19 +745,19 @@ export const BrandCloudView: React.FC<BrandCloudViewProps> = ({
                   ) and a direct link to open the browser-based local matcher.
                 </p>
                 <div className="ul-code-block" style={{ marginBottom: 16 }}>
-                  {buildDealerAttributionUrl("dlr-hifi-sthlm", selectedCampaign.id)}
+                  {buildDealerAttributionUrl(DEMO_DEALER_ID, selectedCampaign.id)}
                 </div>
                 <div className="ul-actions-row">
                   <SolidButton
                     onClick={() =>
-                      onLaunchDealerLocal("dlr-hifi-sthlm", selectedCampaign.id)
+                      onLaunchDealerLocal(DEMO_DEALER_ID, selectedCampaign.id)
                     }
                   >
-                    Open as Hifi Klubben
+                    Open as Reference Audio
                   </SolidButton>
                   <DotMatrixButton
                     onClick={() =>
-                      onPreviewConsumer("dlr-hifi-sthlm", selectedCampaign.id)
+                      onPreviewConsumer(DEMO_DEALER_ID, selectedCampaign.id)
                     }
                   >
                     Preview consumer page

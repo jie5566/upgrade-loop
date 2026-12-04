@@ -58,7 +58,7 @@ function syntheticDate(index: number): string {
 }
 
 /**
- * Generates the exact 200-row Pitch Dataset for Hifi Klubben Stockholm:
+ * Generates the exact 200-row Pitch Dataset for Reference Audio (Stockholm):
  * - 42 Eligible (TT-01 / TT-02 with OM5E or OM10 + verified marketing consent)
  * - 14 Unknown config (TT-01 with blank/unknown cartridge field -> flagged for manual check)
  * - 12 Already upgraded (TT-01 with Stylus 20 / OM20 / Stylus 30)

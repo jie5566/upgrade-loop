@@ -8,6 +8,9 @@
  *   inside the Dealer Local module and are never persisted or transmitted.
  */
 
+import type { VainuCompanySnapshot } from "../data/vainuDealers";
+import type { DealerQuadrant } from "../engine/dealerSegments";
+
 export type HardwareArtworkId =
   | "turntable"
   | "turntable-black"
@@ -70,6 +73,12 @@ export interface Dealer {
   commissionRate: number; // e.g., 0.30 = 30%
   contactEmail: string;
   invitedCampaignIds: string[];
+  /** Current Transparent stockist, or a prospect found in Vainu */
+  relationship: "stockist" | "prospect";
+  /** Revenue × growth quadrant from Vainu figures (see engine/dealerSegments.ts) */
+  quadrant: DealerQuadrant;
+  /** Company-level figures from Vainu (no personal data) */
+  vainu: VainuCompanySnapshot;
 }
 
 export type CampaignTone =

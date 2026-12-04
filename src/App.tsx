@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { CloudProvider } from "./store/cloudStore";
+import { DEMO_DEALER_ID } from "./data/seedData";
 import { BrandCloudView } from "./views/BrandCloudView";
 import { ConsumerLandingView } from "./views/ConsumerLandingView";
 import { DealerLocalView } from "./views/DealerLocalView";
@@ -14,7 +15,7 @@ function readInitialRoute(): {
   if (typeof window === "undefined") {
     return {
       view: "brand",
-      dealerId: "dlr-hifi-sthlm",
+      dealerId: DEMO_DEALER_ID,
       campaignId: "cmp-om5e-stylus20",
     };
   }
@@ -26,7 +27,7 @@ function readInitialRoute(): {
       : "brand";
   return {
     view,
-    dealerId: params.get("dealer") || "dlr-hifi-sthlm",
+    dealerId: params.get("dealer") || DEMO_DEALER_ID,
     campaignId: params.get("campaign") || "cmp-om5e-stylus20",
   };
 }

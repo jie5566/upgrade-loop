@@ -1,3 +1,5 @@
+import { VAINU_PROSPECTS, VAINU_STOCKISTS, type VainuDealerRow } from "./vainuDealers";
+import { PLAYBOOKS, quadrantOf } from "../engine/dealerSegments";
 import type {
   AggregateReport,
   AttributedOrder,
@@ -265,128 +267,49 @@ export const SEED_RULES: CompatibilityRule[] = [
   },
 ];
 
-export const SEED_DEALERS: Dealer[] = [
-  {
-    id: "dlr-hifi-sthlm",
-    name: "Hifi Klubben Stockholm",
-    city: "Stockholm",
+/**
+ * Dealer network: real Swedish companies with Vainu figures (see vainuDealers.ts).
+ * Commission and campaign invitations follow each dealer's quadrant playbook.
+ * Contact emails are placeholders.
+ */
+function toDealer(row: VainuDealerRow, relationship: Dealer["relationship"]): Dealer {
+  const { id, name, city, ...vainu } = row;
+  const quadrant = quadrantOf(vainu);
+  const playbook = PLAYBOOKS[quadrant];
+  const invited =
+    relationship === "prospect"
+      ? []
+      : quadrant === "partner"
+        ? ["cmp-om5e-stylus20", "cmp-wifi-airplay2", "cmp-iso-feet"]
+        : quadrant === "watch"
+          ? ["cmp-om5e-stylus20"]
+          : ["cmp-om5e-stylus20", "cmp-iso-feet"];
+  return {
+    id,
+    name,
+    city,
     country: "Sweden",
-    tier: "Flagship",
-    commissionRate: 0.3,
-    contactEmail: "sveavagen@hifiklubben.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20", "cmp-wifi-airplay2", "cmp-iso-feet"],
-  },
-  {
-    id: "dlr-ref-audio",
-    name: "Reference Audio",
-    city: "Stockholm",
-    country: "Sweden",
-    tier: "Flagship",
-    commissionRate: 0.3,
-    contactEmail: "sales@referenceaudio.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20", "cmp-wifi-airplay2"],
-  },
-  {
-    id: "dlr-ljudmakarn",
-    name: "Ljudmakarn",
-    city: "Stockholm",
-    country: "Sweden",
-    tier: "Authorized",
-    commissionRate: 0.3,
-    contactEmail: "hello@ljudmakarn.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20", "cmp-iso-feet"],
-  },
-  {
-    id: "dlr-illums-cph",
-    name: "Illums Bolighus",
-    city: "Copenhagen",
-    country: "Denmark",
-    tier: "Concept Store",
-    commissionRate: 0.28,
-    contactEmail: "audio@illums.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20", "cmp-wifi-airplay2"],
-  },
-  {
-    id: "dlr-oslo-hifi",
-    name: "Oslo Hi-Fi Center",
-    city: "Oslo",
-    country: "Norway",
-    tier: "Flagship",
-    commissionRate: 0.3,
-    contactEmail: "team@oslohifi.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20"],
-  },
-  {
-    id: "dlr-helsinki-lab",
-    name: "Helsinki Sound Lab",
-    city: "Helsinki",
-    country: "Finland",
-    tier: "Authorized",
-    commissionRate: 0.3,
-    contactEmail: "studio@helsinkisound.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20"],
-  },
-  {
-    id: "dlr-klangwerk-ber",
-    name: "Klangwerk Berlin",
-    city: "Berlin",
-    country: "Germany",
-    tier: "Flagship",
-    commissionRate: 0.3,
-    contactEmail: "beratung@klangwerk.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20", "cmp-wifi-airplay2"],
-  },
-  {
-    id: "dlr-selfridges-lon",
-    name: "Selfridges Audio Room",
-    city: "London",
-    country: "United Kingdom",
-    tier: "Concept Store",
-    commissionRate: 0.25,
-    contactEmail: "tech@selfridges-audio.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20"],
-  },
-  {
-    id: "dlr-conran-par",
-    name: "The Conran Shop Paris",
-    city: "Paris",
-    country: "France",
-    tier: "Concept Store",
-    commissionRate: 0.28,
-    contactEmail: "paris@conran.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20"],
-  },
-  {
-    id: "dlr-zurich-studio",
-    name: "Hifi Studio Zurich",
-    city: "Zurich",
-    country: "Switzerland",
-    tier: "Authorized",
-    commissionRate: 0.3,
-    contactEmail: "contact@hifizurich.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20"],
-  },
-  {
-    id: "dlr-amsterdam-bij",
-    name: "Bijenkorf Sound Gallery",
-    city: "Amsterdam",
-    country: "Netherlands",
-    tier: "Concept Store",
-    commissionRate: 0.28,
-    contactEmail: "audio@bijenkorf.demo",
-    invitedCampaignIds: ["cmp-wifi-airplay2"],
-  },
-  {
-    id: "dlr-antwerp-atelier",
-    name: "Antwerp Audio Atelier",
-    city: "Antwerp",
-    country: "Belgium",
-    tier: "Authorized",
-    commissionRate: 0.3,
-    contactEmail: "atelier@antwerpaudio.demo",
-    invitedCampaignIds: ["cmp-om5e-stylus20", "cmp-iso-feet"],
-  },
-];
+    tier:
+      quadrant === "partner"
+        ? "Flagship"
+        : vainu.channel === "design"
+          ? "Concept Store"
+          : "Authorized",
+    commissionRate: playbook.commissionRate,
+    contactEmail: `${id.replace(/^(dlr|pros)-/, "")}@dealer.demo`,
+    invitedCampaignIds: invited,
+    relationship,
+    quadrant,
+    vainu,
+  };
+}
+
+export const SEED_DEALERS: Dealer[] = VAINU_STOCKISTS.map((r) => toDealer(r, "stockist"));
+
+export const SEED_PROSPECTS: Dealer[] = VAINU_PROSPECTS.map((r) => toDealer(r, "prospect"));
+
+/** Dealer used for the live Dealer Local demo (its 200-row CSV is run on stage). */
+export const DEMO_DEALER_ID = "dlr-ref-audio";
 
 export const SEED_CAMPAIGNS: Campaign[] = [
   {
@@ -504,15 +427,16 @@ Best,
 
 /**
  * Participating dealers' explicitly approved aggregate reports.
- * Note: Total eligible across the 5 participating dealers on cmp-om5e-stylus20 is 340
+ * Store names are real; the counts are SIMULATED demo values.
+ * Total eligible across the 5 participating dealers on cmp-om5e-stylus20 is 340
  * (matching Upgrade-Loop-2.0.md Section 7).
- * Hifi Klubben Stockholm (dlr-hifi-sthlm) is intentionally NOT yet submitted so
- * during the live demo we can run its 200-row CSV (42 eligible) and approve submission!
+ * Reference Audio (DEMO_DEALER_ID) is intentionally NOT yet submitted so during the
+ * live demo we can run its 200-row CSV (42 eligible) and approve submission.
  */
 export const SEED_AGGREGATE_REPORTS: AggregateReport[] = [
   {
     id: "agg-01",
-    dealerId: "dlr-ref-audio",
+    dealerId: "dlr-nordiska-galleriet",
     campaignId: "cmp-om5e-stylus20",
     eligibleCount: 78,
     unknownConfigCount: 11,
@@ -522,7 +446,7 @@ export const SEED_AGGREGATE_REPORTS: AggregateReport[] = [
   },
   {
     id: "agg-02",
-    dealerId: "dlr-illums-cph",
+    dealerId: "dlr-nk",
     campaignId: "cmp-om5e-stylus20",
     eligibleCount: 92,
     unknownConfigCount: 16,
@@ -532,7 +456,7 @@ export const SEED_AGGREGATE_REPORTS: AggregateReport[] = [
   },
   {
     id: "agg-03",
-    dealerId: "dlr-klangwerk-ber",
+    dealerId: "dlr-hembiobutiken",
     campaignId: "cmp-om5e-stylus20",
     eligibleCount: 64,
     unknownConfigCount: 9,
@@ -542,7 +466,7 @@ export const SEED_AGGREGATE_REPORTS: AggregateReport[] = [
   },
   {
     id: "agg-04",
-    dealerId: "dlr-oslo-hifi",
+    dealerId: "dlr-miljogarden",
     campaignId: "cmp-om5e-stylus20",
     eligibleCount: 58,
     unknownConfigCount: 7,
@@ -552,7 +476,7 @@ export const SEED_AGGREGATE_REPORTS: AggregateReport[] = [
   },
   {
     id: "agg-05",
-    dealerId: "dlr-zurich-studio",
+    dealerId: "dlr-fogelmarck",
     campaignId: "cmp-om5e-stylus20",
     eligibleCount: 48,
     unknownConfigCount: 6,
@@ -562,7 +486,7 @@ export const SEED_AGGREGATE_REPORTS: AggregateReport[] = [
   },
   {
     id: "agg-06",
-    dealerId: "dlr-ref-audio",
+    dealerId: "dlr-nordiska-galleriet",
     campaignId: "cmp-wifi-airplay2",
     eligibleCount: 54,
     unknownConfigCount: 8,
@@ -576,7 +500,7 @@ export const SEED_ATTRIBUTED_ORDERS: AttributedOrder[] = [
   {
     id: "ord-sim-101",
     orderNumber: "UL-2026-1041",
-    dealerId: "dlr-ref-audio",
+    dealerId: "dlr-nordiska-galleriet",
     campaignId: "cmp-om5e-stylus20",
     upgradeId: "upg-stylus-20",
     amountSek: 2000,
@@ -589,7 +513,7 @@ export const SEED_ATTRIBUTED_ORDERS: AttributedOrder[] = [
   {
     id: "ord-sim-102",
     orderNumber: "UL-2026-1042",
-    dealerId: "dlr-ref-audio",
+    dealerId: "dlr-nordiska-galleriet",
     campaignId: "cmp-om5e-stylus20",
     upgradeId: "upg-stylus-20",
     amountSek: 2000,
@@ -602,11 +526,11 @@ export const SEED_ATTRIBUTED_ORDERS: AttributedOrder[] = [
   {
     id: "ord-sim-103",
     orderNumber: "UL-2026-1043",
-    dealerId: "dlr-illums-cph",
+    dealerId: "dlr-nk",
     campaignId: "cmp-om5e-stylus20",
     upgradeId: "upg-stylus-20",
     amountSek: 2000,
-    commissionSek: 560,
+    commissionSek: 600,
     fulfillmentChannel: "Dealer Webshop",
     status: "Confirmed",
     createdAt: "2026-11-30T15:08:00Z",
@@ -615,7 +539,7 @@ export const SEED_ATTRIBUTED_ORDERS: AttributedOrder[] = [
   {
     id: "ord-sim-104",
     orderNumber: "UL-2026-1044",
-    dealerId: "dlr-klangwerk-ber",
+    dealerId: "dlr-hembiobutiken",
     campaignId: "cmp-om5e-stylus20",
     upgradeId: "upg-stylus-20",
     amountSek: 2000,
@@ -628,7 +552,7 @@ export const SEED_ATTRIBUTED_ORDERS: AttributedOrder[] = [
   {
     id: "ord-sim-105",
     orderNumber: "UL-2026-1045",
-    dealerId: "dlr-oslo-hifi",
+    dealerId: "dlr-miljogarden",
     campaignId: "cmp-om5e-stylus20",
     upgradeId: "upg-stylus-20",
     amountSek: 2000,

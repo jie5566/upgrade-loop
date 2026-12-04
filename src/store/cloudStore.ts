@@ -4,6 +4,7 @@ import {
   SEED_ATTRIBUTED_ORDERS,
   SEED_CAMPAIGNS,
   SEED_DEALERS,
+  SEED_PROSPECTS,
   SEED_PRODUCTS,
   SEED_RULES,
   SEED_UPGRADES,
@@ -29,7 +30,7 @@ import type {
  * Raw customer order rows from Dealer Local are NEVER stored here.
  */
 
-const CLOUD_STORAGE_KEY = "upgrade_loop_cloud_v2";
+const CLOUD_STORAGE_KEY = "upgrade_loop_cloud_v3";
 
 interface PersistedCloudState {
   campaigns: Campaign[];
@@ -74,6 +75,8 @@ export interface CloudContextValue {
   upgrades: Upgrade[];
   rules: CompatibilityRule[];
   dealers: Dealer[];
+  /** Swedish hi-fi specialists found in Vainu that are not stockists yet */
+  prospects: Dealer[];
   campaigns: Campaign[];
   aggregateReports: AggregateReport[];
   attributedOrders: AttributedOrder[];
@@ -112,6 +115,7 @@ export const CloudProvider: React.FC<{ children: React.ReactNode }> = ({
       upgrades: SEED_UPGRADES,
       rules: SEED_RULES,
       dealers: SEED_DEALERS,
+      prospects: SEED_PROSPECTS,
       campaigns: state.campaigns,
       aggregateReports: state.aggregateReports,
       attributedOrders: state.attributedOrders,
