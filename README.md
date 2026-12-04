@@ -19,6 +19,8 @@ Built for the Stockholm Sales Hackathon (December 2026) using the Placeholder De
 
 The app opens on a demo sign-in page with two doors: **Sign in as Transparent** (Brand Cloud) or **Open as this store** (dealer portal for one store). Each door has its own header and navigation; a store never sees other stores or the brand's planning views. Consumer pages have no navigation and are opened from a store's link.
 
+Sign-in is simulated, with no passwords. Transparent staff choose company single sign-on, an email link or a passkey. Stores arrive from the invitation (code pre-filled) and confirm with a one-time code. Reference Audio and Nordiska Galleriet have co-branded sign-in pages and portals with original demo marks and colours (`src/data/dealerBrands.ts`); other stores use the plain Upgrade Loop look.
+
 ## Architecture
 
 - **Brand Cloud (`src/views/BrandCloudView.tsx`)** — Publish deterministic compatibility rules, manage modular upgrade campaigns, generate zero-PII message templates, view dealer-approved aggregate counts (`Unknown` for non-participating stores), and track attributed orders & commissions.

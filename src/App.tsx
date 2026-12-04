@@ -6,6 +6,10 @@ import { ConsumerLandingView } from "./views/ConsumerLandingView";
 import { DealerLocalView } from "./views/DealerLocalView";
 import { DealerPortalView } from "./views/DealerPortalView";
 import { EntryView } from "./views/EntryView";
+import { BrandLoginView, type BrandUser } from "./views/BrandLoginView";
+import { DealerLoginView, type DealerUser } from "./views/DealerLoginView";
+import { StoreMark } from "./components/StoreMark";
+import { brandFor, themeStyle } from "./data/dealerBrands";
 
 /**
  * Two separate entrances, plus a consumer page reached only by link:
@@ -15,11 +19,17 @@ import { EntryView } from "./views/EntryView";
  * - dealer:   one store's campaign tool (local matching)
  * - consumer: upgrade page opened from a store's message
  */
-type AppView = "entry" | "brand" | "portal" | "dealer" | "consumer";
+type AppView = "entry" | "brand-login" | "brand" | "dealer-login" | "portal" | "dealer" | "consumer";
 type Role = "none" | "brand" | "dealer" | "consumer";
 
 const roleOf = (v: AppView): Role =>
-  v === "brand" ? "brand" : v === "portal" || v === "dealer" ? "dealer" : v === "consumer" ? "consumer" : "none";
+  v === "brand"
+    ? "brand"
+    : v === "portal" || v === "dealer"
+      ? "dealer"
+      : v === "consumer"
+        ? "consumer"
+        : "none";
 
 const DEFAULT_CAMPAIGN = "cmp-om5e-stylus20";
 
@@ -29,7 +39,7 @@ function readInitialRoute(): { view: AppView; dealerId: string; campaignId: stri
   }
   const params = new URLSearchParams(window.location.search);
   const raw = params.get("view");
-  const views: AppView[] = ["entry", "brand", "portal", "dealer", "consumer"];
+  const views: AppView[] = ["entry", "brand-login", "brand", "dealer-login", "portal", "dealer", "consumer"];
   const view = views.includes(raw as AppView) ? (raw as AppView) : "entry";
   return {
     view,
@@ -44,6 +54,9 @@ const UpgradeLoopShell: React.FC = () => {
   const [view, setView] = useState<AppView>(initial.view);
   const [dealerId, setDealerId] = useState<string>(initial.dealerId);
   const [campaignId, setCampaignId] = useState<string>(initial.campaignId);
+  // Simulated sessions (demo only, kept in memory)
+  const [brandUser, setBrandUser] = useState<BrandUser | null>(null);
+  const [dealerUser, setDealerUser] = useState<DealerUser | null>(null);
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== "undefined" ? navigator.onLine : true
   );
@@ -67,7 +80,7 @@ const UpgradeLoopShell: React.FC = () => {
       const url = new URL(window.location.href);
       url.search = "";
       if (next !== "entry") url.searchParams.set("view", next);
-      if (next === "portal" || next === "dealer" || next === "consumer") {
+      if (next === "dealer-login" || next === "portal" || next === "dealer" || next === "consumer") {
         url.searchParams.set("dealer", nextDealer);
       }
       if (next === "dealer" || next === "consumer") {
@@ -84,6 +97,7 @@ const UpgradeLoopShell: React.FC = () => {
 
   const role = roleOf(view);
   const dealer = dealers.find((d) => d.id === dealerId) ?? dealers[0];
+  const storeTheme = brandFor(dealer.id);
 
   const statusIndicator = (
     <span className="ul-status-indicator">
@@ -107,7 +121,9 @@ const UpgradeLoopShell: React.FC = () => {
             <div className="ul-header__meta">
               <span>Brand Cloud</span>
               <span>|</span>
-              <span>Signed in as Transparent team</span>
+              <span>
+                {brandUser ? `${brandUser.name}, ${brandUser.role}` : "Transparent team (demo)"}
+              </span>
             </div>
             <button type="button" className="ul-wordmark" onClick={() => navigate("brand")}>
               TRANSPARENT
@@ -121,15 +137,23 @@ const UpgradeLoopShell: React.FC = () => {
       )}
 
       {role === "dealer" && (
-        <header className="ul-header">
+        <header
+          className={`ul-header${storeTheme ? " ul-header--store" : ""}`}
+          style={storeTheme ? themeStyle(storeTheme) : undefined}
+        >
           <div className="ul-header__inner">
             <div className="ul-header__meta">
               <span>Dealer portal</span>
               <span>|</span>
-              <span>Upgrades from Transparent</span>
+              <span>
+                {dealerUser && dealerUser.dealerId === dealer.id
+                  ? `${dealerUser.name}, ${dealerUser.role}`
+                  : "Upgrades from Transparent"}
+              </span>
             </div>
-            <button type="button" className="ul-wordmark" onClick={() => navigate("portal")}>
-              {dealer.name.toUpperCase()}
+            <button type="button" className="ul-wordmark ul-wordmark--store" onClick={() => navigate("portal")}>
+              {storeTheme ? <StoreMark theme={storeTheme} size={32} /> : null}
+              <span>{storeTheme ? dealer.name : dealer.name.toUpperCase()}</span>
             </button>
             <div className="ul-header__utilities">
               {statusIndicator}
@@ -162,7 +186,7 @@ const UpgradeLoopShell: React.FC = () => {
         </header>
       )}
 
-      {role === "none" && (
+      {role === "none" && view === "entry" && (
         <header className="ul-header">
           <div className="ul-header__inner ul-header__inner--single">
             <span className="ul-wordmark ul-wordmark--static">UPGRADE LOOP</span>
@@ -170,12 +194,37 @@ const UpgradeLoopShell: React.FC = () => {
         </header>
       )}
 
-      <main className="ul-main" style={{ flex: 1, width: "100%" }}>
+      <main
+        className={`ul-main${view === "brand-login" || view === "dealer-login" ? " ul-main--bleed" : ""}`}
+        style={{ flex: 1, width: "100%" }}
+      >
         {view === "entry" && (
           <EntryView
-            onEnterBrand={() => navigate("brand")}
-            onEnterDealer={(id) => navigate("portal", id)}
+            onEnterBrand={() => navigate("brand-login")}
+            onEnterDealer={(id) => navigate("dealer-login", id)}
             onOpenSampleCustomerLink={() => navigate("consumer", DEMO_DEALER_ID, DEFAULT_CAMPAIGN)}
+          />
+        )}
+
+        {view === "brand-login" && (
+          <BrandLoginView
+            onBack={() => navigate("entry")}
+            onSignedIn={(u) => {
+              setBrandUser(u);
+              navigate("brand");
+            }}
+          />
+        )}
+
+        {view === "dealer-login" && (
+          <DealerLoginView
+            key={dealer.id}
+            dealerId={dealer.id}
+            onBack={() => navigate("entry")}
+            onSignedIn={(u) => {
+              setDealerUser(u);
+              navigate("portal", u.dealerId);
+            }}
           />
         )}
 

@@ -24,6 +24,9 @@ This repository builds **`upgrade-loop`**, a sales tool that helps premium brand
 - The brand is the customer and uses Brand Cloud. Dealers are invited users of Dealer Local (free, per campaign). Consumers only see the landing page.
 - Dealer segmentation (`src/engine/dealerSegments.ts`) is brand-only planning. It may change invitation order and brand support, never a dealer's commission, and it is never shown in Dealer Local or Consumer Landing.
 
+- Sign-in is simulated (`BrandLoginView`, `DealerLoginView`): no password fields, no real accounts, demo codes pre-filled.
+- Co-branded stores (`src/data/dealerBrands.ts`): store colours, mark and display face are allowed ONLY inside store regions (`--store-*` variables: store band, store mark, store primary button). Marks are original demo placeholders; never copy a real store's logo or brand identity.
+
 ## Data rules
 - Dealer company figures (revenue, growth, margin, staff) come from **Vainu**, queried 2026-12-03, stored as a snapshot in `src/data/vainuDealers.ts`. Always show the source and date next to them.
 - Customer orders, aggregate reports and attributed orders remain **synthetic demo data**.

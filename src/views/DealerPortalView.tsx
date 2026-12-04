@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { DashButton, SolidButton } from "../components/ui";
 import { formatSek } from "../engine/localMatcher";
 import { useCloudStore } from "../store/cloudStore";
+import { brandFor, themeStyle } from "../data/dealerBrands";
 
 /**
  * Dealer portal home: what ONE store sees.
@@ -29,13 +30,18 @@ export const DealerPortalView: React.FC<DealerPortalViewProps> = ({
   const myCommission = myOrders.reduce((acc, o) => acc + o.commissionSek, 0);
   const mySales = myOrders.reduce((acc, o) => acc + o.amountSek, 0);
   const myReports = aggregateReports.filter((r) => r.dealerId === dealer.id);
+  const theme = brandFor(dealer.id);
 
   return (
     <div>
-      <section className="ul-hero-band">
+      <section
+        className={`ul-hero-band${theme ? " dp-hero--store" : ""}`}
+        style={theme ? themeStyle(theme) : undefined}
+      >
         <div>
           <div className="ul-kicker">Dealer portal | {dealer.city}</div>
-          <h1 className="t-h1">Welcome, {dealer.name}</h1>
+          <h1 className="t-h1 dp-hero__title">Welcome, {dealer.name}</h1>
+          {theme ? <p className="dp-hero__greet">{theme.greeting}</p> : null}
           <p style={{ margin: "12px 0 0", maxWidth: 640, color: "var(--color-ink-muted)" }}>
             Transparent has upgrades for turntables and speakers you have already sold. Find
             which of your customers qualify, contact them in your own name, and earn{" "}

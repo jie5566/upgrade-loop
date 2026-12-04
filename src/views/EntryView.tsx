@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { DashButton, HairlineSelect, SolidButton } from "../components/ui";
 import { DEMO_DEALER_ID } from "../data/seedData";
+import { DEALER_BRANDS, themeStyle } from "../data/dealerBrands";
+import { StoreMark } from "../components/StoreMark";
 import { useCloudStore } from "../store/cloudStore";
 
 /**
@@ -22,7 +24,10 @@ export const EntryView: React.FC<EntryViewProps> = ({
   onOpenSampleCustomerLink,
 }) => {
   const { dealers } = useCloudStore();
-  const [dealerId, setDealerId] = useState(DEMO_DEALER_ID);
+  const branded = new Set(DEALER_BRANDS.map((b) => b.dealerId));
+  const [dealerId, setDealerId] = useState(
+    dealers.find((d) => !branded.has(d.id))?.id ?? DEMO_DEALER_ID
+  );
 
   return (
     <div className="en">
@@ -47,7 +52,7 @@ export const EntryView: React.FC<EntryViewProps> = ({
             <li>The paying customer of Upgrade Loop</li>
           </ul>
           <div className="en-door__action">
-            <SolidButton onClick={onEnterBrand}>Sign in as Transparent</SolidButton>
+            <SolidButton onClick={onEnterBrand}>Sign in to Brand Cloud</SolidButton>
           </div>
         </div>
 
@@ -63,14 +68,35 @@ export const EntryView: React.FC<EntryViewProps> = ({
             <li>Customer list stays on the store's computer</li>
             <li>Commission on every attributed upgrade</li>
           </ul>
+          <div className="en-stores">
+            {DEALER_BRANDS.map((b) => {
+              const d = dealers.find((x) => x.id === b.dealerId);
+              if (!d) return null;
+              return (
+                <button
+                  type="button"
+                  key={b.dealerId}
+                  className="en-store"
+                  style={themeStyle(b)}
+                  onClick={() => onEnterDealer(b.dealerId)}
+                >
+                  <StoreMark theme={b} size={40} />
+                  <span className="en-store__name">{d.name}</span>
+                  <span className="en-store__tag">Own sign-in page</span>
+                </button>
+              );
+            })}
+          </div>
           <div className="en-door__action">
             <HairlineSelect
-              aria-label="Store"
+              aria-label="Other store"
               value={dealerId}
               onChange={(e) => setDealerId(e.target.value)}
-              options={dealers.map((d) => ({ label: `${d.name}, ${d.city}`, value: d.id }))}
+              options={dealers
+                .filter((d) => !branded.has(d.id))
+                .map((d) => ({ label: `${d.name}, ${d.city}`, value: d.id }))}
             />
-            <SolidButton onClick={() => onEnterDealer(dealerId)}>Open as this store</SolidButton>
+            <SolidButton onClick={() => onEnterDealer(dealerId)}>Open another store</SolidButton>
           </div>
         </div>
       </section>
