@@ -1,14 +1,15 @@
 /**
- * Vainu company data snapshot for Transparent's Swedish dealer network.
+ * Vainu company data snapshot for the demo's Swedish dealer network.
  *
  * Source: Vainu (Nordic company data), queried 2026-12-03 via the Vainu MCP.
  * Revenue and growth come from each company's latest filed financial year.
  *
- * - STOCKISTS: Transparent's Swedish showrooms listed on transpa.rent (read 2026-12-03),
+ * - STOCKISTS: example network, taken from the public showroom list of a real
+ *   Stockholm premium speaker brand (read 2026-12-03),
  *   matched to companies in Vainu. Left out for lack of filed figures: Länna Möbler,
  *   Glashuset, Omformat, Tele-Hå, Level Light and two online shops.
  * - PROSPECTS: hi-fi specialists (SNI 47430, revenue above 1 Mkr) that are not on
- *   Transparent's showroom list. Picked by hand from the top 100 Vainu results;
+ *   that showroom list. Picked by hand from the top 100 Vainu results;
  *   chains and electronics franchises left out.
  *
  * Only company-level figures are stored here. No personal data.
@@ -43,10 +44,10 @@ export const VAINU_SOURCE = {
   label: "Vainu company data, queried 3 Dec 2026. Latest filed year.",
 } as const;
 
-/** Transparent itself, for reference on the chart (not a dealer). */
+/** The example brand itself, for reference on the chart (not a dealer). */
 export const VAINU_BRAND: VainuDealerRow = {
   id: "brand-transparent",
-  name: "Transparent",
+  name: "The brand (example)",
   city: "Stockholm",
   revenueMkr: 29.2,
   growthPct: 14.44,

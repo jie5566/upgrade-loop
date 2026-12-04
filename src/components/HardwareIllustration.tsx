@@ -10,11 +10,11 @@ interface HardwareIllustrationProps {
 const IMAGE_MAP: Record<HardwareArtworkId, { src: string; alt: string }> = {
   turntable: {
     src: "/images/turntable-white.jpg",
-    alt: "Transparent Turntable White",
+    alt: "Modular Turntable White",
   },
   "turntable-black": {
     src: "/images/turntable-black.jpg",
-    alt: "Transparent Turntable Black Studio Edition",
+    alt: "Modular Turntable Black, Studio Edition",
   },
   "stylus-20": {
     src: "/images/stylus-20.jpg",
@@ -26,31 +26,31 @@ const IMAGE_MAP: Record<HardwareArtworkId, { src: string; alt: string }> = {
   },
   "speaker-large": {
     src: "/images/speaker-large.jpg",
-    alt: "Transparent Speaker",
+    alt: "Modular Speaker",
   },
   "speaker-small": {
     src: "/images/speaker-small.jpg",
-    alt: "Small Transparent Speaker",
+    alt: "Small Modular Speaker",
   },
   "brutalist-speaker": {
     src: "/images/brutalist-speaker.jpg",
-    alt: "Transparent Brutalist Speaker",
+    alt: "Brutalist Speaker",
   },
   "wifi-module": {
     src: "/images/wifi-module.jpg",
-    alt: "Transparent Wi-Fi & AirPlay 2 Module",
+    alt: "Wi-Fi & AirPlay 2 Module",
   },
   "bt-module": {
     src: "/images/bt-module.jpg",
-    alt: "Transparent Bluetooth 5.3 Module",
+    alt: "Bluetooth 5.3 Module",
   },
   "isolation-feet": {
     src: "/images/isolation-feet.jpg",
-    alt: "Transparent Turntable Acoustic Accessories",
+    alt: "Turntable acoustic accessories",
   },
   "light-speaker": {
     src: "/images/light-speaker.jpg",
-    alt: "Transparent Light Speaker",
+    alt: "Light Speaker",
   },
 };
 
@@ -94,7 +94,7 @@ export const HardwareIllustration: React.FC<HardwareIllustrationProps> = ({
       viewBox="0 0 220 220"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label={entry?.alt ?? "Transparent hardware schematic"}
+      aria-label={entry?.alt ?? "Speaker hardware schematic"}
     >
       <rect x="26" y="38" width="168" height="144" stroke="#000000" strokeWidth="1.5" fill="#ffffff" />
       <circle cx="110" cy="110" r="42" stroke={strokeAccent} strokeWidth="1.5" fill="#f9f9f9" />

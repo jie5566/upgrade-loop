@@ -31,7 +31,7 @@ import type {
  * Raw customer order rows from Dealer Local are NEVER stored here.
  */
 
-const CLOUD_STORAGE_KEY = "upgrade_loop_cloud_v3";
+const CLOUD_STORAGE_KEY = "upgrade_loop_cloud_v4";
 
 interface PersistedCloudState {
   campaigns: Campaign[];

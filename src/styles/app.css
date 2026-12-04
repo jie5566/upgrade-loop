@@ -815,3 +815,5 @@ body {
   .lg-brand, .sl-store { padding: var(--margin); }
   .en-stores { grid-template-columns: minmax(0, 1fr); }
 }
+.lg-brand__desc { margin: -16px 0 24px; font: 400 11px/16px var(--font-display); letter-spacing: 0.25em; text-transform: uppercase; color: #9a9a9a; }
+.en-door__desc { margin: -6px 0 12px; font: 400 11px/16px var(--font-mono); color: var(--text-muted); }

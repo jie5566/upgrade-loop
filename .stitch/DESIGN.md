@@ -3,7 +3,7 @@
 > Source: Claude Design System artifact "Placeholder" (version 1), the user's own system.
 > Tokens: `src/styles/tokens.css` (CSS) and `.stitch/placeholder-tokens.json` (full token file).
 > Components: `src/styles/placeholder-components.css` (`ds-*` classes) and `src/components/ui/`.
-> This replaces the earlier Transparent website extraction (dot-matrix buttons, Grtsk fonts).
+> This replaces an earlier extraction of a real brand's website (dot-matrix buttons, Grtsk fonts).
 
 Placeholder is a monochrome, square system for a hardware brand that sells repairable, upgradeable objects. The interface recedes like a white gallery wall so product photography carries the colour. One rust key colour marks the moment a person commits to a decision. Nothing else in the UI is coloured.
 

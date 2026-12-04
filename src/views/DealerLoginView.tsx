@@ -6,7 +6,7 @@ import { useCloudStore } from "../store/cloudStore";
 
 /**
  * Simulated, co-branded sign-in for one store.
- * Staff arrive from Transparent's invitation email, see their own store's look,
+ * Staff arrive from Speaker Company's invitation email, see their own store's look,
  * and confirm with a one-time code sent to the store's address. No passwords.
  */
 
@@ -46,7 +46,7 @@ export const DealerLoginView: React.FC<{
           <p className="sl-store__greet">{theme.greeting}</p>
         </div>
         <div className="sl-store__bottom">
-          <span>Transparent upgrade programme</span>
+          <span>Speaker Company upgrade programme</span>
           <span className="sl-store__powered">
             <LoopMark color="currentColor" size={14} />
             Upgrade Loop
@@ -71,7 +71,7 @@ export const DealerLoginView: React.FC<{
 
         {step === "invite" && (
           <div className="sl-step">
-            <p className="dn-eyebrow">Invitation from Transparent</p>
+            <p className="dn-eyebrow">Invitation from Speaker Company</p>
             <h2 className="sl-title">{campaign.title}</h2>
             <p className="sl-text">
               {upgrade?.shortBenefit} Your store earns {perSale.toLocaleString("sv-SE")} SEK on
@@ -95,7 +95,7 @@ export const DealerLoginView: React.FC<{
             <p className="dn-eyebrow">Confirm it is your store</p>
             <h2 className="sl-title">Enter the code we sent to {theme.storeEmail}</h2>
             <p className="sl-text">
-              The code goes to the store address Transparent has on file, so only your team can open
+              The code goes to the store address Speaker Company has on file, so only your team can open
               this portal.
             </p>
             <div className="sl-otp" aria-label="One-time code">
@@ -139,7 +139,7 @@ export const DealerLoginView: React.FC<{
             uploaded.
           </li>
           <li>
-            <b>Transparent sees totals only</b> And only the totals you choose to share.
+            <b>Speaker Company sees totals only</b> And only the totals you choose to share.
           </li>
         </ul>
 

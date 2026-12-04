@@ -43,7 +43,7 @@ export const DealerPortalView: React.FC<DealerPortalViewProps> = ({
           <h1 className="t-h1 dp-hero__title">Welcome, {dealer.name}</h1>
           {theme ? <p className="dp-hero__greet">{theme.greeting}</p> : null}
           <p style={{ margin: "12px 0 0", maxWidth: 640, color: "var(--color-ink-muted)" }}>
-            Transparent has upgrades for turntables and speakers you have already sold. Find
+            Speaker Company has upgrades for turntables and speakers you have already sold. Find
             which of your customers qualify, contact them in your own name, and earn{" "}
             {Math.round(dealer.commissionRate * 100)}% on every upgrade they buy through your link.
           </p>
@@ -54,7 +54,7 @@ export const DealerPortalView: React.FC<DealerPortalViewProps> = ({
         <div className="ul-plinth">
           <div className="ul-metric-label">Open invitations</div>
           <div className="ul-metric-value">{invited.length}</div>
-          <div className="ul-metric-note">Upgrade campaigns from Transparent</div>
+          <div className="ul-metric-note">Upgrade campaigns from Speaker Company</div>
         </div>
         <div className="ul-plinth">
           <div className="ul-metric-label">Your upgrade sales</div>
@@ -64,12 +64,12 @@ export const DealerPortalView: React.FC<DealerPortalViewProps> = ({
         <div className="ul-plinth">
           <div className="ul-metric-label">Your commission</div>
           <div className="ul-metric-value">{formatSek(myCommission)}</div>
-          <div className="ul-metric-note">Paid by Transparent on attributed orders (simulated)</div>
+          <div className="ul-metric-note">Paid by Speaker Company on attributed orders (simulated)</div>
         </div>
       </div>
 
       <h2 className="t-h3" style={{ margin: "40px 0 12px" }}>
-        Invitations from Transparent
+        Invitations from Speaker Company
       </h2>
       {invited.length === 0 ? (
         <p style={{ color: "var(--color-ink-muted)" }}>No open invitations right now.</p>
@@ -108,7 +108,7 @@ export const DealerPortalView: React.FC<DealerPortalViewProps> = ({
       )}
 
       <p className="dp-note">
-        Your customer list never leaves this computer. Transparent only sees totals you choose to
+        Your customer list never leaves this computer. Speaker Company only sees totals you choose to
         share, and orders that come through your link.
       </p>
     </div>

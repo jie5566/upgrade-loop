@@ -11,7 +11,7 @@ import type {
 } from "../types/domain";
 
 /**
- * Simulated Transparent hardware catalog, upgrades, rules, and dealer network.
+ * Simulated Speaker Company hardware catalog, upgrades, rules, and dealer network.
  * All figures, inventory counts, and campaign metrics are synthetic Hackathon demo data.
  */
 
@@ -19,7 +19,7 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: "prod-tt-01",
     sku: "TT-01",
-    name: "Transparent Turntable",
+    name: "Modular Turntable",
     category: "Turntable",
     basePriceSek: 13000,
     defaultConfig: "OM5E",
@@ -31,7 +31,7 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: "prod-ts-01",
     sku: "TS-01",
-    name: "Transparent Speaker",
+    name: "Modular Speaker",
     category: "Speaker",
     basePriceSek: 12000,
     defaultConfig: "GEN1-BT",
@@ -43,7 +43,7 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: "prod-sts-01",
     sku: "STS-01",
-    name: "Small Transparent Speaker",
+    name: "Small Modular Speaker",
     category: "Speaker",
     basePriceSek: 6000,
     defaultConfig: "GEN1-BT",
@@ -79,7 +79,7 @@ export const SEED_PRODUCTS: Product[] = [
   {
     id: "prod-tt-02",
     sku: "TT-02",
-    name: "Transparent Turntable — Studio Edition",
+    name: "Modular Turntable — Studio Edition",
     category: "Turntable",
     basePriceSek: 15500,
     defaultConfig: "OM10",
@@ -105,7 +105,7 @@ export const SEED_UPGRADES: Upgrade[] = [
       "Direct drop-in replacement for Ortofon OM5E and OM10 bodies. Nude Elliptical diamond stylus (r/R 8/18 µm), recommended tracking force 1.5 g, 20–27,000 Hz response.",
     installationMinutes: 2,
     installationSteps: [
-      "Lock the tonearm on the rest and power off your Transparent Turntable.",
+      "Lock the tonearm on the rest and power off your Modular Turntable.",
       "Grip the existing OM5E stylus housing gently from the sides and slide it straight forward off the cartridge body.",
       "Align the new Ortofon Stylus 20 on the guide rail and push firmly until seated flush.",
       "Verify tracking force at 1.5 g and enjoy immediate acoustic clarity.",
@@ -142,7 +142,7 @@ export const SEED_UPGRADES: Upgrade[] = [
     shortBenefit:
       "Add lossless multi-room Wi-Fi, AirPlay 2, and Spotify Connect inside your speaker's rear modular compartment.",
     technicalSummary:
-      "Plug-and-play module for Transparent Speaker and Small Transparent Speaker rear bay. Powered via internal 5V USB tap; 3.5 mm short patch cable included.",
+      "Plug-and-play module for Modular Speaker and Small Modular Speaker rear bay. Powered via internal 5V USB tap; 3.5 mm short patch cable included.",
     installationMinutes: 5,
     installationSteps: [
       "Unscrew the two thumb screws on the rear modular compartment.",
@@ -236,7 +236,7 @@ export const SEED_RULES: CompatibilityRule[] = [
     requiredConfigTokens: ["GEN1-BT", "BT-ONLY", "STANDARD"],
     alreadyUpgradedTokens: ["WIFI", "AIRPLAY2", "GEN2-WIFI"],
     explanation:
-      "Deterministic rule: Transparent Speaker / Small Transparent Speaker without Wi-Fi AirPlay 2 module installed.",
+      "Deterministic rule: Modular Speaker / Small Modular Speaker without Wi-Fi AirPlay 2 module installed.",
   },
   {
     id: "rule-gen1-bt53",
@@ -254,7 +254,7 @@ export const SEED_RULES: CompatibilityRule[] = [
     requiredConfigTokens: [],
     alreadyUpgradedTokens: ["ISO-FEET"],
     explanation:
-      "Deterministic rule: Compatible with all Turntable and full-size Transparent Speaker units without isolation feet.",
+      "Deterministic rule: Compatible with all Turntable and full-size Modular Speaker units without isolation feet.",
   },
   {
     id: "rule-ls-battery",
@@ -327,12 +327,12 @@ export const SEED_CAMPAIGNS: Campaign[] = [
       "2-minute slide-off / slide-on upgrade. No soldering, alignment protractor, or cartridge removal required.",
     template: {
       subject:
-        "A 2-minute acoustic upgrade for your Transparent Turntable — from {{dealer_name}}",
+        "A 2-minute acoustic upgrade for your Modular Turntable — from {{dealer_name}}",
       body: `Hi {{customer_name}},
 
 Thank you for picking up your {{product_name}} with us at {{dealer_name}}.
 
-Because Transparent designed the turntable around modular, long-lasting components, your pre-mounted Ortofon {{config}} cartridge accepts a direct drop-in upgrade to the Ortofon Stylus 20 (Nude Elliptical diamond tip) — no rewiring or re-alignment needed.
+Because the turntable was designed around modular, long-lasting components, your pre-mounted Ortofon {{config}} cartridge accepts a direct drop-in upgrade to the Ortofon Stylus 20 (Nude Elliptical diamond tip) — no rewiring or re-alignment needed.
 
 • Upgrade price: {{upgrade_price}}
 • Install time: 2 minutes (slides directly onto your existing cartridge)
@@ -347,7 +347,7 @@ Warm regards,
 ---
 You received this message from {{dealer_name}} regarding your prior hardware purchase. Reply UNSUBSCRIBE at any time to opt out.`,
       smsBody:
-        "{{dealer_name}}: Your Transparent Turntable ({{config}}) is eligible for the drop-in Ortofon Stylus 20 upgrade ({{upgrade_price}}). 2-min install, no tools: {{upgrade_link}}",
+        "{{dealer_name}}: Your Modular Turntable ({{config}}) is eligible for the drop-in Ortofon Stylus 20 upgrade ({{upgrade_price}}). 2-min install, no tools: {{upgrade_link}}",
       generatedBy: "pre-generated",
       tone: "Scandinavian Minimalist",
       updatedAt: "2026-12-01T09:00:00Z",
@@ -372,7 +372,7 @@ You received this message from {{dealer_name}} regarding your prior hardware pur
         "Add lossless AirPlay 2 to your {{product_name}} — {{dealer_name}}",
       body: `Hi {{customer_name}},
 
-Your {{product_name}} was built to evolve rather than be replaced. The new Transparent Wi-Fi & AirPlay 2 Module slots directly into the rear modular bay, adding lossless multi-room streaming in under five minutes.
+Your {{product_name}} was built to evolve rather than be replaced. The new Wi-Fi & AirPlay 2 Module slots directly into the rear modular bay, adding lossless multi-room streaming in under five minutes.
 
 • Upgrade price: {{upgrade_price}}
 • Direct fit for {{product_sku}}
@@ -402,13 +402,13 @@ Best,
     endDate: "2027-03-15",
     status: "Scheduled",
     installNote:
-      "Direct M6 thread replacement for Turntable and Transparent Speaker chassis.",
+      "Direct M6 thread replacement for Turntable and Modular Speaker chassis.",
     template: {
       subject:
         "Tighter bass & cleaner isolation for your {{product_name}} — {{dealer_name}}",
       body: `Hi {{customer_name}},
 
-We now stock Transparent's Machined Acoustic Isolation Feet ({{upgrade_price}}), engineered specifically for your {{product_name}} to reduce shelf resonance.
+We now stock the Machined Acoustic Isolation Feet ({{upgrade_price}}), engineered specifically for your {{product_name}} to reduce shelf resonance.
 
 Learn more and reserve through {{dealer_name}}:
 {{upgrade_link}}

@@ -319,13 +319,13 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
           </p>
           <h2 className="t-h2 dn-title">
             {view === "stock"
-              ? "Transparent's largest and fastest-growing Swedish stockists are design stores, not hi-fi shops."
-              : "Twenty Swedish hi-fi specialists are not on Transparent's list yet. Two are large and growing."}
+              ? "Your largest and fastest-growing Swedish stockists are design stores, not hi-fi shops."
+              : "Twenty Swedish hi-fi specialists do not stock you yet. Two are large and growing."}
           </h2>
           <p className="dn-lede">
             {view === "stock"
               ? "Each store placed by revenue and growth from Vainu. The quadrant decides who we invite first and what support we put in. Every dealer earns the same commission, and dealers never see this view."
-              : "Specialist audio stores that are not Transparent showrooms, placed by revenue and growth. Chains and electronics franchises left out."}
+              : "Specialist audio stores that are not your showrooms yet, placed by revenue and growth. Chains and electronics franchises left out."}
           </p>
         </div>
         <PipeList
@@ -354,7 +354,7 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
                 </span>
                 <span>
                   <i className="dn-lg dn-lg--brand" />
-                  Transparent (brand)
+                  The brand (example)
                 </span>
               </>
             ) : (
@@ -435,7 +435,7 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
                 </button>
               ))}
               <p className="dn-panel__note dn-panel__note--top">
-                The pitch to these stores: every Transparent turntable you sell earns commission on
+                The pitch to these stores: every turntable of ours you sell earns commission on
                 its future upgrades too.
               </p>
             </>
@@ -577,8 +577,8 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
           <span className="dn-spec">Method</span>
           <br />
           {view === "stock"
-            ? "Showroom list from transpa.rent, read 3 Dec 2026, matched to companies in Vainu. Left out for lack of figures: Länna Möbler, Glashuset, Omformat, Tele-Hå, Level Light and two online shops. Revenue is the whole store's, not Transparent sales."
-            : "Picked by hand from the top 100 Vainu results for SNI 47430 above 1 Mkr, minus stores already on Transparent's showroom list."}
+            ? "Example network: the public showroom list of a Stockholm premium speaker brand, read 3 Dec 2026, matched to companies in Vainu. Left out for lack of figures: Länna Möbler, Glashuset, Omformat, Tele-Hå, Level Light and two online shops. Revenue is the whole store's, not the brand's sales."
+            : "Picked by hand from the top 100 Vainu results for SNI 47430 above 1 Mkr, minus stores already on the example showroom list."}
         </p>
       </section>
     </div>

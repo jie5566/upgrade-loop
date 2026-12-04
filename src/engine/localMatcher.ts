@@ -217,7 +217,7 @@ export function runDeterministicMatch(params: {
     const vars: Record<string, string> = {
       customer_name: customerName,
       dealer_name: dealer.name,
-      product_name: matchedProduct?.name ?? (productSku || "Transparent Hardware"),
+      product_name: matchedProduct?.name ?? (productSku || "Speaker Company hardware"),
       product_sku: productSku || "N/A",
       config: config || "Standard",
       upgrade_price: formatSek(campaign.priceSek),

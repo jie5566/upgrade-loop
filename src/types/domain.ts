@@ -73,7 +73,7 @@ export interface Dealer {
   commissionRate: number; // e.g., 0.30 = 30%
   contactEmail: string;
   invitedCampaignIds: string[];
-  /** Current Transparent stockist, or a prospect found in Vainu */
+  /** Current stockist of the brand, or a prospect found in Vainu */
   relationship: "stockist" | "prospect";
   /** Revenue × growth quadrant from Vainu figures (see engine/dealerSegments.ts) */
   quadrant: DealerQuadrant;

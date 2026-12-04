@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { DashButton, SolidButton } from "../components/ui";
 import { LoopMark } from "../components/StoreMark";
+import { BRAND } from "../config/brand";
 
 /**
  * Simulated sign-in for the brand team (Brand Cloud).
@@ -17,14 +18,14 @@ export interface BrandUser {
 const DEMO_USER: Omit<BrandUser, "method"> = {
   name: "Anna Lind",
   role: "Channel manager, Nordics",
-  email: "anna.lind@transparent.demo",
+  email: `anna.lind@${BRAND.emailDomain}`,
 };
 
 type Method = BrandUser["method"];
 
 const STEPS: Record<Method, string[]> = {
   sso: [
-    "Redirecting to the Transparent company workspace",
+    `Redirecting to the ${BRAND.name} workspace`,
     `Identity confirmed: ${DEMO_USER.email}`,
     `Access granted: ${DEMO_USER.role}`,
   ],
@@ -67,7 +68,8 @@ export const BrandLoginView: React.FC<{ onSignedIn: (u: BrandUser) => void; onBa
     <div className="lg">
       <aside className="lg-brand">
         <p className="dn-eyebrow dn-eyebrow--on-ink">Brand Cloud</p>
-        <div className="lg-brand__word">TRANSPARENT</div>
+        <div className="lg-brand__word">{BRAND.wordmark}</div>
+        <p className="lg-brand__desc">{BRAND.descriptor}</p>
         <p className="lg-brand__text">
           Plan upgrade campaigns, choose which stores to support first, and follow sales across
           your dealer network.
@@ -91,7 +93,7 @@ export const BrandLoginView: React.FC<{ onSignedIn: (u: BrandUser) => void; onBa
           <div className="lg-methods">
             <button type="button" className="lg-method" onClick={() => start("sso")}>
               <span className="lg-method__name">Continue with company single sign-on</span>
-              <span className="lg-method__hint">Recommended. Uses your Transparent work account.</span>
+              <span className="lg-method__hint">Recommended. Uses your company work account.</span>
             </button>
             <button type="button" className="lg-method" onClick={() => start("email")}>
               <span className="lg-method__name">Email me a sign-in link</span>

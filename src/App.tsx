@@ -10,11 +10,12 @@ import { BrandLoginView, type BrandUser } from "./views/BrandLoginView";
 import { DealerLoginView, type DealerUser } from "./views/DealerLoginView";
 import { StoreMark } from "./components/StoreMark";
 import { brandFor, themeStyle } from "./data/dealerBrands";
+import { BRAND } from "./config/brand";
 
 /**
  * Two separate entrances, plus a consumer page reached only by link:
  * - entry:    demo sign-in (stands in for two real log-ins)
- * - brand:    Transparent's workspace (Brand Cloud)
+ * - brand:    Speaker Company's workspace (Brand Cloud)
  * - portal:   one store's home (its invitations, commission, results)
  * - dealer:   one store's campaign tool (local matching)
  * - consumer: upgrade page opened from a store's message
@@ -122,11 +123,11 @@ const UpgradeLoopShell: React.FC = () => {
               <span>Brand Cloud</span>
               <span>|</span>
               <span>
-                {brandUser ? `${brandUser.name}, ${brandUser.role}` : "Transparent team (demo)"}
+                {brandUser ? `${brandUser.name}, ${brandUser.role}` : `${BRAND.name} team (demo)`}
               </span>
             </div>
             <button type="button" className="ul-wordmark" onClick={() => navigate("brand")}>
-              TRANSPARENT
+              {BRAND.wordmark}
             </button>
             <div className="ul-header__utilities">
               {statusIndicator}
@@ -148,7 +149,7 @@ const UpgradeLoopShell: React.FC = () => {
               <span>
                 {dealerUser && dealerUser.dealerId === dealer.id
                   ? `${dealerUser.name}, ${dealerUser.role}`
-                  : "Upgrades from Transparent"}
+                  : `Upgrades from ${BRAND.name}`}
               </span>
             </div>
             <button type="button" className="ul-wordmark ul-wordmark--store" onClick={() => navigate("portal")}>
@@ -181,7 +182,7 @@ const UpgradeLoopShell: React.FC = () => {
         <header className="ul-header ul-header--consumer">
           <div className="ul-header__inner ul-header__inner--single">
             <span className="ul-wordmark ul-wordmark--static">{dealer.name.toUpperCase()}</span>
-            <span className="ul-header__meta">Upgrade for your Transparent</span>
+            <span className="ul-header__meta">Upgrade for your speaker</span>
           </div>
         </header>
       )}
@@ -268,7 +269,7 @@ const UpgradeLoopShell: React.FC = () => {
           </div>
           <div>
             Independent Sales Hackathon prototype | Store figures from Vainu, orders simulated | Not
-            an official Transparent service
+            a real brand's service
             {role !== "none" ? (
               <>
                 {" | "}

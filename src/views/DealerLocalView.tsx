@@ -344,7 +344,7 @@ export const DealerLocalView: React.FC<DealerLocalViewProps> = ({
       <section className="ul-hero-band">
         <div>
           <div className="ul-kicker">
-            Invitation from Transparent · Runs on your computer, works offline
+            Invitation from Speaker Company · Runs on your computer, works offline
           </div>
           <h1 className="t-h1">{campaign.title}</h1>
           <p style={{ margin: "12px 0 0", maxWidth: 660, color: "var(--color-ink-muted)" }}>
@@ -831,7 +831,7 @@ export const DealerLocalView: React.FC<DealerLocalViewProps> = ({
                 />
                 <span className="t-caption" style={{ lineHeight: 1.5 }}>
                   I have verified this summary contains zero personal customer data and
-                  approve sharing these aggregate counts with Transparent Brand Cloud.
+                  approve sharing these aggregate counts with Speaker Company Brand Cloud.
                 </span>
               </label>
 
@@ -849,7 +849,7 @@ export const DealerLocalView: React.FC<DealerLocalViewProps> = ({
                     className="ul-link-inline"
                     onClick={onBackToBrand}
                   >
-                    Demo: see it in Transparent's view →
+                    Demo: see it in Speaker Company's view →
                   </button>
                 ) : null}
               </div>

@@ -1,6 +1,6 @@
 # AGENTS.md — `upgrade-loop` Project Guide
 
-This repository builds **`upgrade-loop`**, a sales tool that helps premium brands such as Transparent sell modular upgrades through their dealer network. The UI uses the **Placeholder Design System** (the user's own Claude design system). It replaced the earlier Transparent website extraction on 2026-12-04.
+This repository builds **`upgrade-loop`**, a sales tool that helps premium hardware brands sell modular upgrades through their dealer network. The demo brand is a generic premium speaker company: its name lives in `src/config/brand.ts`; never hard-code a real brand name in the UI. The UI uses the **Placeholder Design System** (the user's own Claude design system). It replaced an earlier extraction of a real brand's website on 2026-12-04.
 
 ## Source of Truth (Read Before Writing Any UI)
 1. **Design specification:** `.stitch/DESIGN.md`

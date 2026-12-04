@@ -74,7 +74,7 @@ export async function generateCampaignTemplate(
             {
               role: "system",
               content:
-                "You write restrained, high-craft hardware upgrade outreach templates for authorized dealers of Transparent (Stockholm). Return strict JSON with keys: subject, body, smsBody. Use only the provided placeholders. Include a brief opt-out line.",
+                "You write restrained, high-craft hardware upgrade outreach templates for authorized dealers of a premium Scandinavian speaker company. Return strict JSON with keys: subject, body, smsBody. Use only the provided placeholders. Include a brief opt-out line.",
             },
             {
               role: "user",
@@ -111,7 +111,7 @@ export async function generateCampaignTemplate(
 
 A quick technical note from {{dealer_name}} regarding your {{product_name}} ({{product_sku}}, {{config}}).
 
-Transparent has released ${upgrade.name} (${priceLabel}) as a direct modular upgrade for your unit. ${upgrade.technicalSummary}
+Speaker Company has released ${upgrade.name} (${priceLabel}) as a direct modular upgrade for your unit. ${upgrade.technicalSummary}
 
 Installation: ${installNote} (${upgrade.installationMinutes} min).
 
@@ -137,7 +137,7 @@ Sent by {{dealer_name}} based on your previous purchase. Reply UNSUBSCRIBE to op
 
 We hope you are enjoying your {{product_name}} from {{dealer_name}}.
 
-One of the best things about Transparent hardware is that you never need to replace the whole object to step up in performance. Your current setup ({{config}}) is directly compatible with ${upgrade.name} (${priceLabel}).
+One of the best things about modular hardware is that you never need to replace the whole object to step up in performance. Your current setup ({{config}}) is directly compatible with ${upgrade.name} (${priceLabel}).
 
 ${upgrade.shortBenefit}
 

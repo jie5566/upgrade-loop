@@ -4,6 +4,7 @@ import { DEMO_DEALER_ID } from "../data/seedData";
 import { DEALER_BRANDS, themeStyle } from "../data/dealerBrands";
 import { StoreMark } from "../components/StoreMark";
 import { useCloudStore } from "../store/cloudStore";
+import { BRAND } from "../config/brand";
 
 /**
  * Demo entry: stands in for two separate sign-ins.
@@ -41,7 +42,8 @@ export const EntryView: React.FC<EntryViewProps> = ({
       <section className="en-grid">
         <div className="en-door">
           <p className="dn-eyebrow">For the brand team</p>
-          <h2 className="en-door__title">Transparent</h2>
+          <h2 className="en-door__title">{BRAND.name}</h2>
+          <p className="en-door__desc">{BRAND.descriptor} | example brand</p>
           <p className="en-door__text">
             Publish upgrades and campaigns, decide which stores to support first, and follow
             sales and commission.
@@ -60,7 +62,7 @@ export const EntryView: React.FC<EntryViewProps> = ({
           <p className="dn-eyebrow">For stores</p>
           <h2 className="en-door__title">Dealer portal</h2>
           <p className="en-door__text">
-            See the upgrade campaigns Transparent invited you to, find which of your customers
+            See the upgrade campaigns the brand invited you to, find which of your customers
             qualify, and contact them in your own name.
           </p>
           <ul className="en-door__list">

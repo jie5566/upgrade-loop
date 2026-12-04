@@ -12,7 +12,7 @@ export interface ProductPlinthCardProps {
 }
 
 /**
- * Flat #f9f9f9 borderless 0px product plinth card for Transparent's 3-column gallery.
+ * Flat #f9f9f9 borderless 0px product plinth card for the 3-column gallery.
  */
 export const ProductPlinthCard: React.FC<ProductPlinthCardProps> = ({
   name,

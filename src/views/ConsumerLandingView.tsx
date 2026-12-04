@@ -102,7 +102,7 @@ export const ConsumerLandingView: React.FC<ConsumerLandingViewProps> = ({
         </span>
       </div>
 
-      {/* 2-Column Transparent PDP Split */}
+      {/* 2-Column PDP Split */}
       <div className="ul-grid-2" style={{ alignItems: "start" }}>
         {/* Left Plinth: Hardware Schematic */}
         <div
@@ -253,7 +253,7 @@ export const ConsumerLandingView: React.FC<ConsumerLandingViewProps> = ({
 
               <div className="ul-actions-row" style={{ marginTop: 16 }}>
                 <SolidButton onClick={onViewBrandSales}>
-                  Demo: see it in Transparent's view
+                  Demo: see it in Speaker Company's view
                 </SolidButton>
                 <DotMatrixButton onClick={handleSimulatePurchase}>
                   Test duplicate guard
@@ -306,8 +306,8 @@ export const ConsumerLandingView: React.FC<ConsumerLandingViewProps> = ({
             <code>dealer={dealer.id}</code>) and campaign ID (
             <code>campaign={campaign.id}</code>). No customer name, email, or
             serial number is embedded in the URL. Whether fulfilled by{" "}
-            {dealer.name} or Transparent, credit and commission remain with your
-            dealer and Transparent does not bypass the dealer for future
+            {dealer.name} or Speaker Company, credit and commission remain with your
+            dealer and Speaker Company does not bypass the dealer for future
             marketing.
           </p>
         </SpecAccordion>
