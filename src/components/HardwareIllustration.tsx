@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import type { HardwareArtworkId } from "../types/domain";
 
+/** Images live in /public/images; BASE_URL keeps them working under a sub-path (GitHub Pages). */
+const IMG = `${import.meta.env.BASE_URL}images/`;
+
 interface HardwareIllustrationProps {
   artwork: HardwareArtworkId;
   size?: number;
@@ -9,47 +12,47 @@ interface HardwareIllustrationProps {
 
 const IMAGE_MAP: Record<HardwareArtworkId, { src: string; alt: string }> = {
   turntable: {
-    src: "/images/turntable-white.jpg",
+    src: IMG + "turntable-white.jpg",
     alt: "Modular Turntable White",
   },
   "turntable-black": {
-    src: "/images/turntable-black.jpg",
+    src: IMG + "turntable-black.jpg",
     alt: "Modular Turntable Black, Studio Edition",
   },
   "stylus-20": {
-    src: "/images/stylus-20.jpg",
+    src: IMG + "stylus-20.jpg",
     alt: "Ortofon Stylus 20 Nude Elliptical",
   },
   "stylus-30": {
-    src: "/images/stylus-30.jpg",
+    src: IMG + "stylus-30.jpg",
     alt: "Ortofon Stylus 30 Nude Fine Line",
   },
   "speaker-large": {
-    src: "/images/speaker-large.jpg",
+    src: IMG + "speaker-large.jpg",
     alt: "Modular Speaker",
   },
   "speaker-small": {
-    src: "/images/speaker-small.jpg",
+    src: IMG + "speaker-small.jpg",
     alt: "Small Modular Speaker",
   },
   "brutalist-speaker": {
-    src: "/images/brutalist-speaker.jpg",
+    src: IMG + "brutalist-speaker.jpg",
     alt: "Brutalist Speaker",
   },
   "wifi-module": {
-    src: "/images/wifi-module.jpg",
+    src: IMG + "wifi-module.jpg",
     alt: "Wi-Fi & AirPlay 2 Module",
   },
   "bt-module": {
-    src: "/images/bt-module.jpg",
+    src: IMG + "bt-module.jpg",
     alt: "Bluetooth 5.3 Module",
   },
   "isolation-feet": {
-    src: "/images/isolation-feet.jpg",
+    src: IMG + "isolation-feet.jpg",
     alt: "Turntable acoustic accessories",
   },
   "light-speaker": {
-    src: "/images/light-speaker.jpg",
+    src: IMG + "light-speaker.jpg",
     alt: "Light Speaker",
   },
 };
