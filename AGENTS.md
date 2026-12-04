@@ -20,6 +20,10 @@ This repository builds **`upgrade-loop`**, a sales tool that helps premium brand
 - **Inline metadata:** pipe-separated (`PipeList`), never chips or pills.
 - **Copy:** calm, factual, specific. No emoji, no exclamation marks. Prices as `12 000 kr` or `12 000 SEK` with tabular numerals.
 
+## Product rules
+- The brand is the customer and uses Brand Cloud. Dealers are invited users of Dealer Local (free, per campaign). Consumers only see the landing page.
+- Dealer segmentation (`src/engine/dealerSegments.ts`) is brand-only planning. It may change invitation order and brand support, never a dealer's commission, and it is never shown in Dealer Local or Consumer Landing.
+
 ## Data rules
 - Dealer company figures (revenue, growth, margin, staff) come from **Vainu**, queried 2026-12-03, stored as a snapshot in `src/data/vainuDealers.ts`. Always show the source and date next to them.
 - Customer orders, aggregate reports and attributed orders remain **synthetic demo data**.

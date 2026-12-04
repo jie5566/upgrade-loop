@@ -9,10 +9,18 @@ Built for the Stockholm Sales Hackathon (December 2026) using the Placeholder De
 >
 > **Disclaimer:** Independent Hackathon concept. Not an official Transparent storefront or audited production system.
 
+## Who uses what
+
+| Who | Role | Surface |
+|---|---|---|
+| Brand (e.g. Transparent) | The paying customer | Brand Cloud: upgrades, campaigns, dealer network planning, results |
+| Dealer (store) | Invited by the brand, free, no account | Dealer Local: opened from a campaign link, used per campaign |
+| End customer | Receives the dealer's message | Consumer Landing: upgrade page and checkout |
+
 ## Architecture
 
 - **Brand Cloud (`src/views/BrandCloudView.tsx`)** — Publish deterministic compatibility rules, manage modular upgrade campaigns, generate zero-PII message templates, view dealer-approved aggregate counts (`Unknown` for non-participating stores), and track attributed orders & commissions.
-- **Dealer Network (`src/views/DealerNetworkView.tsx` + `src/engine/dealerSegments.ts`)** — Places Transparent's 14 Swedish stockists and 20 prospect hi-fi stores on a revenue × growth quadrant using Vainu data. Each quadrant gets a playbook (rollout wave, commission, offer, message angle); "Launch tiered campaign" writes the rollout to the cloud store.
+- **Dealer Network (`src/views/DealerNetworkView.tsx` + `src/engine/dealerSegments.ts`)** — Places Transparent's 14 Swedish stockists and 20 prospect hi-fi stores on a revenue × growth quadrant using Vainu data. The quadrant is brand-only planning: it sets who is invited first and what support the brand puts in (launch first, co-market, reactivate, self-serve). Every dealer earns the same 30% commission, and dealers never see their quadrant. "Launch tiered campaign" writes the rollout to the cloud store.
 - **Dealer Local (`src/views/DealerLocalView.tsx` + `src/engine/localMatcher.ts`)** — Zero-install, offline-ready browser tool. Parses CSV/XLSX in browser RAM (via lazy-loaded SheetJS), evaluates deterministic compatibility rules, estimates expected sales & dealer commission, renders personalized messages locally, exports outreach CSV, and purges customer RAM before optional explicit submission of an anonymized 5-field summary.
 - **Consumer Landing (`src/views/ConsumerLandingView.tsx`)** — Mobile-first Transparent PDP-style upgrade page loaded via non-PII dealer attribution links (`?view=consumer&dealer=...&campaign=...`), with compatibility verification, installation steps, and simulated checkout with idempotent order attribution.
 

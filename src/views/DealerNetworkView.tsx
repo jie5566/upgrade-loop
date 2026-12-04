@@ -5,6 +5,7 @@ import {
   DEFAULT_THRESHOLDS,
   PLAYBOOKS,
   QUADRANT_ORDER,
+  STANDARD_COMMISSION_RATE,
   type DealerQuadrant,
 } from "../engine/dealerSegments";
 import { formatSek } from "../engine/localMatcher";
@@ -14,9 +15,10 @@ import type { AggregateReport, AttributedOrder, Campaign, Dealer } from "../type
 /**
  * Brand Cloud · Dealer Network
  *
- * Places every dealer on a revenue × growth quadrant using Vainu company data,
- * then turns the quadrant into a campaign rollout: wave, commission and offer
- * per quadrant. Launching writes a tiered rollout to the (simulated) cloud store.
+ * Brand-only planning view. Places every dealer on a revenue × growth quadrant using
+ * Vainu company data (public, company-level). The quadrant decides who the brand
+ * invites first and what support it puts in. Commission is the same for every
+ * dealer, and dealers never see this page or their quadrant.
  */
 
 type NetworkView = "stock" | "pros";
@@ -295,7 +297,7 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
         dealerId: d.id,
         quadrant: d.quadrant,
         wave: PLAYBOOKS[d.quadrant].wave,
-        commissionRate: PLAYBOOKS[d.quadrant].commissionRate,
+        commissionRate: STANDARD_COMMISSION_RATE,
       })),
     });
   };
@@ -322,7 +324,7 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
           </h2>
           <p className="dn-lede">
             {view === "stock"
-              ? "Each store placed by revenue and growth from Vainu. The quadrant decides the order of the rollout, the commission and the offer."
+              ? "Each store placed by revenue and growth from Vainu. The quadrant decides who we invite first and what support we put in. Every dealer earns the same commission, and dealers never see this view."
               : "Specialist audio stores that are not Transparent showrooms, placed by revenue and growth. Chains and electronics franchises left out."}
           </p>
         </div>
@@ -380,7 +382,7 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
         <aside className="dn-panel">
           {view === "stock" ? (
             <>
-              <p className="dn-eyebrow dn-eyebrow--on-ink">Rollout plan</p>
+              <p className="dn-eyebrow dn-eyebrow--on-ink">Rollout plan | brand only</p>
               <h3 className="dn-panel__title">{campaign.title}</h3>
               {waves.map(({ wave, quads, stores }) => (
                 <div className="dn-wave" key={wave}>
@@ -391,11 +393,7 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
                   </div>
                   {quads.map((q) => (
                     <div className="dn-wave__row" key={q}>
-                      <span>{PLAYBOOKS[q].label}</span>
-                      <span>
-                        {Math.round(PLAYBOOKS[q].commissionRate * 100)}% |{" "}
-                        {formatSek(Math.round(campaign.priceSek * PLAYBOOKS[q].commissionRate))}/sale
-                      </span>
+                      <span>{PLAYBOOKS[q].support}</span>
                     </div>
                   ))}
                 </div>
@@ -408,7 +406,9 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
                   </p>
                 ) : (
                   <p className="dn-panel__note">
-                    Invites go to wave 1 first. Commission is paid only on attributed sales.
+                    Every dealer earns {Math.round(STANDARD_COMMISSION_RATE * 100)}% (
+                    {formatSek(Math.round(campaign.priceSek * STANDARD_COMMISSION_RATE))}) per
+                    attributed sale. Waves only set the order of invitations and the support.
                   </p>
                 )}
                 <SolidButton variant="key" fullWidth onClick={handleLaunch}>
@@ -450,11 +450,11 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
           return (
             <div className="dn-q" key={q}>
               <p className="dn-q__meta">
-                {view === "stock" ? `Wave ${pb.wave} | ${Math.round(pb.commissionRate * 100)}%` : pb.meaning}
+                {view === "stock" ? `Wave ${pb.wave} | ${pb.meaning}` : pb.meaning}
               </p>
               <h4 className="dn-q__title">{pb.label}</h4>
-              <p className="dn-q__text">{view === "stock" ? pb.offer : pb.meaning}</p>
-              {view === "stock" ? <p className="dn-q__angle">Message: {pb.messageAngle}</p> : null}
+              <p className="dn-q__text">{view === "stock" ? pb.support : pb.meaning}</p>
+              {view === "stock" ? <p className="dn-q__angle">Template angle: {pb.messageAngle}</p> : null}
               <ul>
                 {byQuadrant[q].length ? (
                   byQuadrant[q].map((d) => (
@@ -495,8 +495,9 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
                   <th>Channel</th>
                   <th>Revenue</th>
                   <th>Growth</th>
-                  <th>Quadrant</th>
-                  <th>Wave | commission</th>
+                  <th>Brand plan</th>
+                  <th>Wave</th>
+                  <th>Commission</th>
                   <th>Approved eligible</th>
                   <th>Orders</th>
                   <th>Actions</th>
@@ -519,8 +520,9 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
                       <td className="dn-num">{pct(d.vainu.growthPct)}</td>
                       <td>{pb.label}</td>
                       <td className="dn-num">
-                        {entry ? `Wave ${entry.wave} | ${Math.round(entry.commissionRate * 100)}%` : `Planned: wave ${pb.wave} | ${Math.round(pb.commissionRate * 100)}%`}
+                        {entry ? `Wave ${entry.wave}, invited` : `Wave ${pb.wave}, planned`}
                       </td>
+                      <td className="dn-num">{Math.round(d.commissionRate * 100)}%</td>
                       <td>
                         {rep ? (
                           <span className="ul-tag ul-tag--solid">{rep.eligibleCount}</span>
@@ -568,8 +570,8 @@ export const DealerNetworkView: React.FC<DealerNetworkViewProps> = ({
           <span className="dn-spec">Source</span>
           <br />
           {VAINU_SOURCE.label} Thresholds of {DEFAULT_THRESHOLDS.revenueMkr} Mkr and{" "}
-          {DEFAULT_THRESHOLDS.growthPct}% growth, and the commission per quadrant, are assumptions to
-          tune.
+          {DEFAULT_THRESHOLDS.growthPct}% growth, and the support per group, are assumptions to tune.
+          Only public company-level figures are used; no dealer customer data.
         </p>
         <p>
           <span className="dn-spec">Method</span>

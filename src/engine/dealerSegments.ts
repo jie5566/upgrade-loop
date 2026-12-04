@@ -1,8 +1,12 @@
 /**
- * Dealer segmentation: places each dealer in a revenue × growth quadrant
- * (Vainu figures) and gives each quadrant its own campaign playbook.
+ * Dealer segmentation for the BRAND's own planning (Brand Cloud only).
  *
- * The thresholds and playbook values are demo assumptions to tune with the brand.
+ * Places each dealer in a revenue × growth quadrant (Vainu figures). The quadrant
+ * decides how the brand spends its own effort: who is invited first and what
+ * support they get. It never changes what a dealer earns: every dealer gets the
+ * same commission, and dealers never see their quadrant.
+ *
+ * Thresholds and support items are demo assumptions to tune with the brand.
  */
 
 import type { VainuCompanySnapshot } from "../data/vainuDealers";
@@ -28,56 +32,54 @@ export function quadrantOf(
   return growing ? "rising" : "watch";
 }
 
+/** Same commission for every dealer on attributed upgrade sales. */
+export const STANDARD_COMMISSION_RATE = 0.3;
+
 export interface QuadrantPlaybook {
   quadrant: DealerQuadrant;
+  /** Brand-internal label: names the brand's action, not a grade of the dealer */
   label: string;
   /** One line on what the quadrant means */
   meaning: string;
-  /** Rollout wave: 1 goes first */
+  /** Rollout wave: 1 is invited first */
   wave: 1 | 2 | 3;
-  /** Dealer commission on attributed upgrade sales */
-  commissionRate: number;
-  /** What the brand offers this group */
-  offer: string;
-  /** Angle of the message the dealer sends */
+  /** What the brand puts in for this group */
+  support: string;
+  /** Angle of the message template the dealer receives */
   messageAngle: string;
 }
 
 export const PLAYBOOKS: Record<DealerQuadrant, QuadrantPlaybook> = {
   partner: {
     quadrant: "partner",
-    label: "Partner first",
+    label: "Launch first",
     meaning: "Large and growing",
     wave: 1,
-    commissionRate: 0.3,
-    offer: "First access to the campaign, standard commission, brand-made install video.",
+    support: "First invitation, install video and stock reserved for launch week.",
     messageAngle: "Lead with the upgrade itself: a two-minute install and an audible step up.",
   },
   rising: {
     quadrant: "rising",
-    label: "Rising",
+    label: "Co-market",
     meaning: "Small but growing fast",
     wave: 2,
-    commissionRate: 0.35,
-    offer: "Higher commission plus co-marketing: shared social post and in-store card.",
+    support: "Brand pays for co-marketing: shared social post, in-store card, listening evening.",
     messageAngle: "Personal note from the store owner; invite to a listening session.",
   },
   hold: {
     quadrant: "hold",
-    label: "Hold",
+    label: "Reactivate",
     meaning: "Large but flat",
     wave: 2,
-    commissionRate: 0.3,
-    offer: "Standard commission; the campaign is used to restart sell-through.",
+    support: "Staff briefing and demo kit so floor staff can show the upgrade again.",
     messageAngle: "Remind owners what their turntable can still become.",
   },
   watch: {
     quadrant: "watch",
-    label: "Watch",
+    label: "Self-serve",
     meaning: "Small and flat or shrinking",
     wave: 3,
-    commissionRate: 0.25,
-    offer: "Template only, no extra spend.",
+    support: "Ready-made template and link; no extra effort needed from the store.",
     messageAngle: "Short service note with the upgrade link.",
   },
 };

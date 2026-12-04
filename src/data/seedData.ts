@@ -1,5 +1,5 @@
 import { VAINU_PROSPECTS, VAINU_STOCKISTS, type VainuDealerRow } from "./vainuDealers";
-import { PLAYBOOKS, quadrantOf } from "../engine/dealerSegments";
+import { STANDARD_COMMISSION_RATE, quadrantOf } from "../engine/dealerSegments";
 import type {
   AggregateReport,
   AttributedOrder,
@@ -269,13 +269,13 @@ export const SEED_RULES: CompatibilityRule[] = [
 
 /**
  * Dealer network: real Swedish companies with Vainu figures (see vainuDealers.ts).
- * Commission and campaign invitations follow each dealer's quadrant playbook.
+ * Every dealer earns the same commission. The quadrant only sets which campaigns
+ * a dealer is invited to first (brand-side planning; dealers never see it).
  * Contact emails are placeholders.
  */
 function toDealer(row: VainuDealerRow, relationship: Dealer["relationship"]): Dealer {
   const { id, name, city, ...vainu } = row;
   const quadrant = quadrantOf(vainu);
-  const playbook = PLAYBOOKS[quadrant];
   const invited =
     relationship === "prospect"
       ? []
@@ -295,7 +295,7 @@ function toDealer(row: VainuDealerRow, relationship: Dealer["relationship"]): De
         : vainu.channel === "design"
           ? "Concept Store"
           : "Authorized",
-    commissionRate: playbook.commissionRate,
+    commissionRate: STANDARD_COMMISSION_RATE,
     contactEmail: `${id.replace(/^(dlr|pros)-/, "")}@dealer.demo`,
     invitedCampaignIds: invited,
     relationship,

@@ -559,8 +559,8 @@ body {
 .dn-wave__head { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; }
 .dn-wave__n { font: 500 14px/20px var(--font-display); }
 .dn-wave__q { font-size: 12px; color: #9a9a9a; }
-.dn-wave__count, .dn-wave__row span:last-child { font: 400 11px/18px var(--font-mono); white-space: nowrap; }
-.dn-wave__row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #9a9a9a; margin-top: 4px; }
+.dn-wave__count { font: 400 11px/18px var(--font-mono); white-space: nowrap; }
+.dn-wave__row { font-size: 12px; line-height: 17px; color: #9a9a9a; margin-top: 6px; }
 .dn-panel__sum { margin-top: auto; padding-top: var(--space-lg); }
 .dn-panel__note { margin: 0 0 12px; font-size: 12px; line-height: 17px; color: #9a9a9a; }
 .dn-panel__note--top { margin-top: var(--space-lg); }
