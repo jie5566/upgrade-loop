@@ -13,6 +13,7 @@ import type {
   AggregateReport,
   AttributedOrder,
   Campaign,
+  CampaignRollout,
   CompatibilityRule,
   Dealer,
   MessageTemplate,
@@ -36,6 +37,7 @@ interface PersistedCloudState {
   campaigns: Campaign[];
   aggregateReports: AggregateReport[];
   attributedOrders: AttributedOrder[];
+  rollouts: CampaignRollout[];
 }
 
 function loadInitialCloudState(): PersistedCloudState {
@@ -44,6 +46,7 @@ function loadInitialCloudState(): PersistedCloudState {
       campaigns: SEED_CAMPAIGNS,
       aggregateReports: SEED_AGGREGATE_REPORTS,
       attributedOrders: SEED_ATTRIBUTED_ORDERS,
+      rollouts: [],
     };
   }
   try {
@@ -53,6 +56,7 @@ function loadInitialCloudState(): PersistedCloudState {
         campaigns: SEED_CAMPAIGNS,
         aggregateReports: SEED_AGGREGATE_REPORTS,
         attributedOrders: SEED_ATTRIBUTED_ORDERS,
+        rollouts: [],
       };
     }
     const parsed = JSON.parse(raw) as Partial<PersistedCloudState>;
@@ -60,12 +64,14 @@ function loadInitialCloudState(): PersistedCloudState {
       campaigns: parsed.campaigns?.length ? parsed.campaigns : SEED_CAMPAIGNS,
       aggregateReports: parsed.aggregateReports ?? SEED_AGGREGATE_REPORTS,
       attributedOrders: parsed.attributedOrders ?? SEED_ATTRIBUTED_ORDERS,
+      rollouts: parsed.rollouts ?? [],
     };
   } catch {
     return {
       campaigns: SEED_CAMPAIGNS,
       aggregateReports: SEED_AGGREGATE_REPORTS,
       attributedOrders: SEED_ATTRIBUTED_ORDERS,
+      rollouts: [],
     };
   }
 }
@@ -91,6 +97,9 @@ export interface CloudContextValue {
     fulfillmentChannel: AttributedOrder["fulfillmentChannel"];
     dedupeKey: string;
   }) => { order: AttributedOrder; isDuplicate: boolean };
+  rollouts: CampaignRollout[];
+  /** Launch (or relaunch) a campaign across stockists, wave and commission by quadrant */
+  launchTieredRollout: (rollout: Omit<CampaignRollout, "launchedAt">) => CampaignRollout;
   resetDemoData: () => void;
 }
 
@@ -119,6 +128,16 @@ export const CloudProvider: React.FC<{ children: React.ReactNode }> = ({
       campaigns: state.campaigns,
       aggregateReports: state.aggregateReports,
       attributedOrders: state.attributedOrders,
+      rollouts: state.rollouts,
+
+      launchTieredRollout: (input) => {
+        const created: CampaignRollout = { ...input, launchedAt: new Date().toISOString() };
+        setState((prev) => ({
+          ...prev,
+          rollouts: [created, ...prev.rollouts.filter((r) => r.campaignId !== input.campaignId)],
+        }));
+        return created;
+      },
 
       createCampaign: (input) => {
         const created: Campaign = {
@@ -212,6 +231,7 @@ export const CloudProvider: React.FC<{ children: React.ReactNode }> = ({
           campaigns: SEED_CAMPAIGNS,
           aggregateReports: SEED_AGGREGATE_REPORTS,
           attributedOrders: SEED_ATTRIBUTED_ORDERS,
+          rollouts: [],
         };
         setState(fresh);
         try {

@@ -206,3 +206,20 @@ export interface MatchSummaryCounts {
   duplicate: number;
   ineligible: number;
 }
+
+/**
+ * Tiered rollout of a campaign across the dealer network, by quadrant playbook.
+ * Company-level only: no customer data.
+ */
+export interface CampaignRolloutEntry {
+  dealerId: string;
+  quadrant: DealerQuadrant;
+  wave: 1 | 2 | 3;
+  commissionRate: number;
+}
+
+export interface CampaignRollout {
+  campaignId: string;
+  launchedAt: string;
+  entries: CampaignRolloutEntry[];
+}

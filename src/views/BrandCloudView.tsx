@@ -19,6 +19,7 @@ import {
 } from "../engine/templateGenerator";
 import { useCloudStore } from "../store/cloudStore";
 import { DEMO_DEALER_ID } from "../data/seedData";
+import { DealerNetworkView } from "./DealerNetworkView";
 import type { CampaignTone } from "../types/domain";
 
 type BrandTab =
@@ -777,87 +778,15 @@ export const BrandCloudView: React.FC<BrandCloudViewProps> = ({
         </>
       )}
 
-      {/* TAB 4: DEALER NETWORK */}
+      {/* TAB 4: DEALER NETWORK (Vainu quadrant + tiered rollout) */}
       {activeTab === "dealers" && (
-        <div className="ul-framed--muted">
-          <div style={{ marginBottom: 16 }}>
-            <h2 className="t-h2" style={{ marginBottom: 6 }}>
-              Authorized dealer network ({dealers.length} stores)
-            </h2>
-            <p style={{ margin: 0, color: "var(--color-ink-muted)" }}>
-              Eligible customer counts appear only after a dealer explicitly previews and
-              approves an anonymized aggregate summary. Non-participating stores are shown as{" "}
-              <strong>Unknown</strong> rather than 0.
-            </p>
-          </div>
-          <div className="ul-table-wrap">
-            <table className="ul-table">
-              <thead>
-                <tr>
-                  <th>Dealer</th>
-                  <th>Location</th>
-                  <th>Tier</th>
-                  <th>Commission</th>
-                  <th>Approved eligible</th>
-                  <th>Reported sent</th>
-                  <th>Attributed orders</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {dealers.map((dealer) => {
-                  const rep = campaignReports.find((r) => r.dealerId === dealer.id);
-                  const dOrders = campaignOrders.filter((o) => o.dealerId === dealer.id);
-                  return (
-                    <tr key={dealer.id}>
-                      <td>
-                        <strong>{dealer.name}</strong>
-                      </td>
-                      <td>
-                        {dealer.city}, {dealer.country}
-                      </td>
-                      <td>{dealer.tier}</td>
-                      <td>{Math.round(dealer.commissionRate * 100)}%</td>
-                      <td>
-                        {rep ? (
-                          <span className="ul-tag ul-tag--solid">
-                            {rep.eligibleCount}
-                          </span>
-                        ) : (
-                          <span className="ul-tag ul-tag--muted">Unknown</span>
-                        )}
-                      </td>
-                      <td>{rep ? rep.reportedSentCount : "Unknown"}</td>
-                      <td>{dOrders.length}</td>
-                      <td>
-                        <div className="ul-actions-row">
-                          <button
-                            type="button"
-                            className="ul-link-inline"
-                            onClick={() =>
-                              onLaunchDealerLocal(dealer.id, selectedCampaign.id)
-                            }
-                          >
-                            Local tool
-                          </button>
-                          <button
-                            type="button"
-                            className="ul-link-inline"
-                            onClick={() =>
-                              onPreviewConsumer(dealer.id, selectedCampaign.id)
-                            }
-                          >
-                            Consumer link
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <DealerNetworkView
+          campaign={selectedCampaign}
+          campaignReports={campaignReports}
+          campaignOrders={campaignOrders}
+          onLaunchDealerLocal={onLaunchDealerLocal}
+          onPreviewConsumer={onPreviewConsumer}
+        />
       )}
 
       {/* TAB 5: SALES & COMMISSION */}
